@@ -431,10 +431,65 @@ const VFNEW=[
 ["v","Maquiavelo distingue entre los que aspiran a mandar y los que prefieren el orden y la seguridad.",0,true,"Los primeros son los príncipes; los segundos, los súbditos."],
 ["v","Para Maquiavelo, los medios políticos se juzgan por su eficacia.",0,true,"Pueden no ser agradables ni buenos fuera del ámbito de su eficacia."]
 ];
-const ALLQ=T.flatMap(t=>t.v.flat()).concat(MIXEXTRA,MIXNEW,VFNEW);
+const REPNEW=[[
+["m","¿En qué país comenzó el Renacimiento?",["España","Francia","Italia","Alemania"],2,"En Italia, en el siglo XIV."],
+["v","El tema describe la Edad Media como una época intensamente religiosa.",0,true,"Intensamente religiosa, cerrada sobre sí misma y dominada por la ignorancia y la superstición."],
+["m","¿Qué rasgo define a los grandes personajes renacentistas?",["Se dedicaban a una sola disciplina","Eran a la vez pensadores, artistas y científicos","Eran todos clérigos","Rechazaban el arte"],1,"Fueron al mismo tiempo pensadores, artistas y científicos."],
+["m","¿Cuál fue el propósito de volver a los clásicos?",["Copiar sus obras","Reencontrar sus ideales y continuar su obra","Rechazar la ciencia","Recuperar la Edad Media"],1,"Reencontrar los ideales que los inspiraron y continuar su obra."],
+["v","Las monarquías autoritarias aparecieron en el Renacimiento.",0,true,"Junto a ellas, los consiguientes Estados nacionales."],
+["m","¿Qué estudios se asocian al campo militar en el tema?",["Astronomía y óptica","Resistencia de materiales y balística","Anatomía y medicina","Lógica y retórica"],1,"Resistencia de materiales y balística, además del uso de la pólvora."],
+["v","La técnica influyó en la concepción del universo que se adoptó a partir del siglo XVII.",0,true,"Lo dice el tema."],
+["m","¿Qué provocó la valoración de la observación?",["Más obediencia a la autoridad","Una gran confianza en las posibilidades de la razón","El rechazo de la experiencia","La vuelta a la superstición"],1,"Provocó una gran confianza en las posibilidades de la razón."],
+["m","Francis Bacon es el autor que...",["formuló el mecanicismo de forma completa","más claramente tematiza la crítica a la autoridad y la valoración de la experiencia","demostró el heliocentrismo","fundó el realismo político"],1,"Es el autor que más claramente tematiza estos planteamientos."],
+["v","En la inducción de Bacon, la experimentación es el último paso.",0,true,"Comparar, interpretar, primera hipótesis y, por último, experimentar."],
+["m","¿Qué ídolos tienen su origen en el egoísmo gregario?",["Los de la caverna","Los del foro","Los de la tribu","Los del teatro"],2,"Los ídolos de la tribu."],
+["m","Para el paradigma mágico-animista, la naturaleza...",["es pura extensión","es como un gran ser animado","no existe","es una máquina"],1,"Es como un gran ser animado."],
+["v","Nicolás Copérnico aparece entre los autores destacados del paradigma mecanicista.",0,true,"Junto a Leonardo, Kepler, Galileo y Descartes."],
+["m","¿A qué se reduce todo para el mecanicismo?",["A alma y materia","A extensión y movimiento","A forma y fin","A fuerza oculta"],1,"A extensión y movimiento."],
+["m","¿Dónde estaban fijas las estrellas en el cosmos aristotélico?",["En la superficie interna de una gran esfera","En el centro","En la Tierra","En las órbitas elípticas"],0,"En la superficie interna de la gran esfera."],
+["v","El geocentrismo lo mantenían solo algunos científicos de la época.",0,false,"Lo mantenían todos los científicos de la época."],
+["m","¿Cómo se titula la obra de Copérnico?",["Astronomia nova","Novum organum","De revolutionibus orbium coelestium","El príncipe"],2,"De revolutionibus orbium coelestium."],
+["m","La tercera ley de Kepler relaciona...",["el cuadrado del periodo con el cubo de la distancia media al Sol","las áreas con el tiempo","la forma de la órbita con el foco","la masa con la velocidad"],0,"El cuadrado del periodo orbital es proporcional al cubo de la distancia media al Sol."],
+["v","La objeción religiosa al heliocentrismo se basaba en textos de las Sagradas Escrituras tomados literalmente.",0,true,"Así lo dice el tema."],
+["m","¿Qué descubrió Galileo en el Sol?",["Que era de éter","Que tenía manchas","Que giraba alrededor de la Tierra","Que tenía mares"],1,"Que tenía manchas."],
+["v","Para Galileo, en el movimiento intervienen magnitudes físicas cuantificables.",0,true,"El movimiento es un estado, igual que el reposo, con magnitudes medibles."],
+["m","¿Qué añoraba Maquiavelo?",["El esplendor griego","El antiguo esplendor romano","La Edad Media","El poder de la Iglesia"],1,"El antiguo esplendor romano."],
+["v","Maquiavelo piensa que el príncipe debe suponer que le engañarán en la primera ocasión.",0,true,"Debe presuponer maldad y engaño en los gobernados."],
+["m","¿Qué justifica la actividad política para Maquiavelo?",["La salvación","Conseguir una convivencia ordenada y libre","El enriquecimiento del príncipe","La voluntad de la Iglesia"],1,"La exigencia de conseguir una convivencia ordenada y libre."],
+["v","Según Maquiavelo, el príncipe está más allá del bien y del mal.",0,true,"Y deja la moral relegada al ámbito privado."]
+],[
+["v","El Renacimiento solo afectó a Italia.",0,false,"Se extendió por el resto de Europa."],
+["m","¿Qué influyó en las distintas actitudes de la Edad Media y el Renacimiento?",["Las guerras de religión","Las transformaciones económicas y sociales","El descubrimiento de América","La peste"],1,"Las profundas transformaciones económicas y sociales de los siglos XIV, XV y XVI."],
+["m","¿Cómo se llama la nueva concepción del mundo y del ser humano del Renacimiento?",["Mecanicismo","Humanismo","Realismo","Escolástica"],1,"Humanismo."],
+["v","El estudio de las lenguas clásicas fue un camino del renacer humanista.",0,true,"Junto al arte, la poesía y la ciencia."],
+["m","¿Qué sistema económico nuevo aparece?",["Feudalismo","Capitalismo","Socialismo","Mercantilismo agrario"],1,"El capitalismo, instaurado por la burguesía."],
+["v","Los relojes y los autómatas no aparecen en el tema.",0,false,"Su construcción fue otra actividad técnica de la época."],
+["m","¿Qué siglo indica el tema para la imprenta?",["XIV","XV","XVI","XVII"],1,"El siglo XV."],
+["v","Los pensadores renacentistas valoraron mucho el criterio de autoridad.",0,false,"Tuvieron una actitud desdeñosa hacia él."],
+["m","¿Cuál es la obra fundamental de Francis Bacon?",["Organon","Novum organum","Astronomia nova","Discurso del método"],1,"Novum organum."],
+["m","En el método de Bacon, tras la experiencia se asciende...",["de golpe a la verdad","gradualmente a premisas generales","a la autoridad","a la fe"],1,"Gradualmente a premisas generales."],
+["v","Los ídolos del foro proceden de la influencia de la vida social.",0,true,"Y del uso del lenguaje."],
+["m","¿Qué ídolos nacen del individualismo?",["Tribu","Caverna","Foro","Teatro"],1,"Los de la caverna (idola specus)."],
+["v","El paradigma mágico-animista fue el que tuvo éxito.",0,false,"Resultó ineficaz; el que dio origen a la ciencia moderna fue el mecanicista."],
+["m","Según el mecanicismo, ¿existen fuerzas ocultas?",["Sí, en todos los cuerpos","Solo en los astros","No","Solo en los seres vivos"],2,"No existen fuerzas ocultas ni fines internos."],
+["m","¿Quién encontró la formulación más completa del mecanicismo?",["Galileo","Descartes","Kepler","Bacon"],1,"Descartes."],
+["v","El éter era puro, inalterable, no generado e inmutable.",0,true,"Así lo describe el tema."],
+["m","¿Cuáles son los dos mundos del cosmos aristotélico?",["Celeste o supralunar y terrestre o sublunar","Material y espiritual","Antiguo y moderno","Interior y exterior"],0,"El celeste o supralunar y el terrestre o sublunar."],
+["m","¿A quién había leído Copérnico?",["A Ptolomeo","A Aristarco de Samos","A Galileo","A Bacon"],1,"A Aristarco de Samos."],
+["v","Kepler publicó sus hallazgos en Astronomia nova en el siglo XVII.",0,true,"Sí."],
+["m","Según la primera ley de Kepler, el Sol está...",["en el centro de una órbita circular","en uno de los focos de una órbita elíptica","fuera de la órbita","en movimiento alrededor de la Tierra"],1,"En uno de los focos de una órbita elíptica."],
+["m","¿Qué objeción fue la principal («sobre todo»)?",["La religiosa","La del sentido común","La científica","La política"],2,"La científica."],
+["v","Galileo demostró el heliocentrismo solo con su nueva física.",0,false,"Por dos caminos: el astronómico y el físico."],
+["m","¿Qué afirma el principio de inercia?",["Todo cuerpo acaba parándose","Un cuerpo en movimiento sigue de modo uniforme hasta el infinito si nada le modifica","Los cuerpos pesados caen antes","El reposo es el estado natural"],1,"Un cuerpo puesto en movimiento continúa así de modo uniforme si nada le modifica."],
+["m","¿Dónde y cuándo nace Maquiavelo?",["Roma, 1469","Florencia, 1469","Florencia, 1496","Venecia, 1496"],1,"En Florencia, en 1469."],
+["v","Para Maquiavelo, los seres humanos buscan satisfacer sus pasiones a toda costa.",0,true,"Porque su naturaleza está corrompida."],
+["m","¿Para qué halaga el príncipe al pueblo?",["Para que le quiera","Para manejarlo mejor","Para hacerlo feliz","Para evitar la guerra"],1,"Para poder manejarlo mejor."]
+]];
+const ALLQ=T.flatMap(t=>t.v.flat()).concat(MIXEXTRA,MIXNEW,VFNEW,...REPNEW);
 let fallos=new Set();
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const REP=[0,1,2].map(k=>T.flatMap(t=>t.q.filter((_,i)=>i%3===k)).concat(MIXEXTRA.filter((_,i)=>i%3===k)));
+REP[1]=REPNEW[0];REP[2]=REPNEW[1];
 function mixQs(){return shuffle(MIXNEW.concat(MIXEXTRA))}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -462,7 +517,7 @@ function drawWho(msg){
 }
 function drawGrid(){
   $("grid").innerHTML=T.map((t,i)=>`<div class="t"><h3>${t.t}</h3><b style="font-size:15px">${t.d}</b><div class="vers">${t.v.map((q,k)=>`<button data-i="s${i}v${k}">${k?"Versión "+(k+1):"Versión 1"}<small>${q.length} preg.</small></button>`).join("")}</div></div>`).join("")
-   +REP.map((r,k)=>`<button class="t rep" data-i="r${k}"><h3>Repaso completo ${k+1}</h3><span>${r.length} preguntas de todo el tema, distintas de los otros repasos</span></button>`).join("")
+   +REP.map((r,k)=>`<button class="t rep" data-i="r${k}"><h3>Repaso completo ${k+1}</h3><span>${r.length} preguntas de todo el tema</span></button>`).join("")
    +`<button class="t mix" data-i="mix"><h3>Mix final</h3><span>${MIXNEW.length+MIXEXTRA.length} preguntas clave de todo el tema, nuevas</span></button>`
    +`<button class="t vfb" data-i="vf"><h3>Mix verdadero o falso</h3><span>${VFNEW.length} afirmaciones clave de todo el tema, nuevas</span></button>`
    +`<button class="t err" data-i="err"><h3>Test de mis fallos</h3><span id="nerr">Solo las preguntas que has fallado y aún no has acertado</span></button>`;
