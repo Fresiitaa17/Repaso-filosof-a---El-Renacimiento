@@ -41,6 +41,8 @@ header p{margin:6px 0 0;opacity:.9}
 .t span{color:var(--mut);font-weight:400;font-size:14px}
 .t.rep{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1430)}.t.rep span{color:inherit;opacity:.9}
 .vers{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.vers button{flex:1 1 80px;padding:6px 8px;font-size:14px;display:flex;flex-direction:column;align-items:center;line-height:1.2}.vers small{font-weight:400;color:var(--mut)}
+.t.reb{background:#5b21b6;border-color:#5b21b6;color:#fff}.t.reb span{color:#fff;opacity:.95}
+.q p,.r p{white-space:pre-line}
 .t.vfb{background:var(--ok);border-color:var(--ok);color:#fff}.t.vfb span{color:#fff;opacity:.95}
 .t.err{background:var(--ko);border-color:var(--ko);color:#fff}.t.err span{color:#fff;opacity:.95}
 .t.mix{background:var(--ac);border-color:var(--ac);color:#fff}.t.mix span{color:#fff;opacity:.9}
@@ -486,7 +488,26 @@ const REPNEW=[[
 ["v","Para Maquiavelo, los seres humanos buscan satisfacer sus pasiones a toda costa.",0,true,"Porque su naturaleza está corrompida."],
 ["m","Según Maquiavelo, ¿para qué halaga el príncipe al pueblo?",["Para que le quiera","Para manejarlo mejor","Para hacerlo feliz","Para evitar la guerra"],1,"Para poder manejarlo mejor."]
 ]];
-const ALLQ=T.flatMap(t=>t.v.flat()).concat(MIXEXTRA,MIXNEW,VFNEW,...REPNEW);
+const REB=[
+["m","Sobre las leyes de Kepler:\nA) Las órbitas de los planetas son elípticas y el Sol está en uno de los focos.\nB) La línea planeta-Sol barre áreas iguales en tiempos iguales.\nC) El cuadrado del periodo orbital es proporcional al cubo de la distancia media al Sol.",["Solo A es correcta","A y B son correctas","Todas son correctas","Ninguna es correcta"],2,"Las tres son las tres primeras leyes de Kepler, tal como las enuncia el tema."],
+["v","Galileo enunció en Astronomia nova las tres leyes sobre las órbitas de los planetas.",0,false,"Las leyes y Astronomia nova son de Kepler (siglo XVII), no de Galileo."],
+["m","Sobre Copérnico:\nA) Dio el primer paso hacia el heliocentrismo en el siglo XVI.\nB) Leyó a Ptolomeo y se tomó en serio su idea.\nC) Desarrolló su teoría en De revolutionibus orbium coelestium.",["Todas son correctas","A y C son correctas","Solo B es correcta","Ninguna es correcta"],1,"B es falsa: leyó a Aristarco de Samos, no a Ptolomeo (que era geocentrista)."],
+["v","Kepler, en el siglo XVI, se tomó en serio la idea de Aristarco de Samos.",0,false,"Fue Copérnico, en el siglo XVI. Kepler es del siglo XVII."],
+["m","Sobre el éter de la cosmología aristotélica:\nA) Es puro e inalterable.\nB) Se mueve en órbitas elípticas.\nC) Es no generado e inmutable.",["Todas son correctas","A y C son correctas","Solo B es correcta","B y C son correctas"],1,"B es falsa: el éter se movía con movimiento circular y uniforme. Las órbitas elípticas son de Kepler."],
+["v","Descartes sentó las bases del paradigma mecanicista, que encontró su formulación más completa en Galileo.",0,false,"Al revés: Galileo sentó las bases y Descartes le dio la formulación más completa."],
+["m","Sobre los ídolos de Bacon:\nA) Los de la tribu nacen del egoísmo gregario.\nB) Los de la caverna surgen de la aceptación de la ideología dominante.\nC) Los del foro proceden de la vida social y del uso del lenguaje.",["Todas son correctas","A y C son correctas","B y C son correctas","Ninguna es correcta"],1,"B es falsa: la ideología dominante es de los ídolos del teatro. Los de la caverna nacen del egoísmo personal."],
+["v","Maquiavelo nació en Florencia en 1496.",0,false,"Nació en Florencia en 1469 (las dos últimas cifras están cambiadas)."],
+["m","Sobre la imprenta:\nA) Se inventó en el siglo XV.\nB) Supuso una revolución en la difusión de conocimientos.\nC) Se inventó para mejorar la navegación.",["A y B son correctas","Todas son correctas","Solo C es correcta","Ninguna es correcta"],0,"C es falsa: para la navegación se inventaron la brújula y el catalejo."],
+["v","La revolución científica tiene lugar desde la segunda mitad del siglo XIV hasta finales del siglo XVII.",0,false,"Empieza en la segunda mitad del siglo XV, no del XIV."],
+["m","Sobre Galileo:\nA) Observó cuatro cuerpos girando alrededor de Saturno.\nB) Descubrió que el Sol tenía manchas.\nC) En su física aparece el principio de inercia.",["Todas son correctas","B y C son correctas","A y B son correctas","Solo A es correcta"],1,"A es falsa: los cuatro cuerpos giraban alrededor de Júpiter, no de Saturno."],
+["v","Bacon combatió la lógica platónica porque había imposibilitado el progreso de la ciencia aplicada.",0,false,"Combatió la lógica aristotélica (de Aristóteles), no la de Platón."],
+["m","Sobre el Renacimiento:\nA) Comenzó en Italia en el siglo XIV.\nB) Ocupó el final de la Edad Media y el comienzo de la Edad Moderna.\nC) Influyeron las transformaciones de los siglos XIV, XV y XVI.",["Todas son correctas","Solo A es correcta","A y B son correctas","Ninguna es correcta"],0,"Las tres afirmaciones coinciden con el tema."],
+["v","Según el tema, tras el desarrollo de las ciudades fue la nobleza la que instauró el capitalismo.",0,false,"Lo instauró la burguesía, la nueva clase social de las ciudades."],
+["m","Sobre las objeciones al heliocentrismo:\nA) La más importante fue la religiosa.\nB) La científica preguntaba por qué algunas estrellas se ven siempre en la misma posición.\nC) Las Sagradas Escrituras, tomadas literalmente, contradecían la teoría kepleriana.",["Solo B es correcta","A y B son correctas","B y C son correctas","Todas son correctas"],0,"A es falsa: la más importante fue la científica. C es falsa: contradecían la teoría copernicana."],
+["v","Para Maquiavelo, el príncipe no debe apartarse del mal, pero para conseguirlo tiene que emplear el bien si es necesario.",0,false,"Está invertido: no debe apartarse del bien, pero para conseguirlo tiene que emplear el mal si es necesario."],
+["m","¿Quién hizo qué?\nA) Aristarco de Samos: tuvo la idea de que la Tierra gira alrededor del Sol.\nB) Copérnico: demostró la verdad del heliocentrismo.\nC) Galileo: lo demostró por el camino astronómico y el físico.",["Todas son correctas","A y C son correctas","Solo C es correcta","B y C son correctas"],1,"B es falsa: Copérnico dio el primer paso y desarrolló la teoría; quien la demostró fue Galileo."]
+];
+const ALLQ=T.flatMap(t=>t.v.flat()).concat(MIXEXTRA,MIXNEW,VFNEW,...REPNEW,REB);
 let fallos=new Set();
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const REP=[0,1,2].map(k=>T.flatMap(t=>t.q.filter((_,i)=>i%3===k)).concat(MIXEXTRA.filter((_,i)=>i%3===k)));
@@ -529,6 +550,7 @@ function drawGrid(){
   $("grid").innerHTML=T.map((t,i)=>`<div class="t"><h3>${t.t}</h3><b style="font-size:15px">${t.d}</b><div class="vers">${t.v.map((q,k)=>`<button data-i="s${i}v${k}">${k?"Versión "+(k+1):"Versión 1"}<small>${q.length} preg.</small></button>`).join("")}</div></div>`).join("")
    +REP.map((r,k)=>`<button class="t rep" data-i="r${k}"><h3>Repaso completo ${k+1}</h3><span>${r.length} preguntas de todo el tema</span></button>`).join("")
    +`<button class="t mix" data-i="mix"><h3>Mix final</h3><span>${MIXNEW.length+MIXEXTRA.length} preguntas clave de todo el tema, nuevas</span></button>`
+   +`<button class="t reb" data-i="reb"><h3>Test rebuscado</h3><span>${REB.length} preguntas con trampa: nombres, siglos y «todas / ninguna / A y B»</span></button>`
    +`<button class="t vfb" data-i="vf"><h3>Mix verdadero o falso</h3><span>${VFNEW.length} afirmaciones clave de todo el tema, nuevas</span></button>`
    +`<button class="t err" data-i="err"><h3>Test de mis fallos</h3><span id="nerr">Solo las preguntas que has fallado y aún no has acertado</span></button>`;
   $("grid").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>start(b.dataset.i));
@@ -538,6 +560,7 @@ function start(i){
   const rp=/^r\d$/.test(i)?+i[1]:-1, sv=/^s(\d)v(\d)$/.exec(i);
   let pool;
   if(i==="mix"){cur={t:"Mix final",i};pool=mixQs()}
+  else if(i==="reb"){cur={t:"Test rebuscado",i};pool=shuffle(REB)}
   else if(i==="vf"){cur={t:"Mix verdadero o falso",i};pool=shuffle(VFNEW)}
   else if(i==="err"){pool=ALLQ.filter(q=>fallos.has(q[1]));if(!pool.length){if(fallos.size||sb){fallos.clear();try{sb&&sb.from("fallos").delete().neq("pregunta","").then(()=>{})}catch(e){}}const n=$("nerr");if(n)n.textContent="Solo las preguntas que has fallado y aún no has acertado";$("hist").textContent="No tienes fallos pendientes. ¡Bien!";$("hist").scrollIntoView();return}cur={t:"Test de mis fallos",i};pool=shuffle(pool)}
   else if(rp>=0){cur={t:"Repaso completo "+(rp+1),i};pool=shuffle(REP[rp])}
