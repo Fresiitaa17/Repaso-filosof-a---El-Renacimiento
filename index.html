@@ -39,6 +39,9 @@ header p{margin:6px 0 0;opacity:.9}
 .t h3{font-size:22px}
 .t span{color:var(--mut);font-weight:400;font-size:14px}
 .t.rep{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1430)}.t.rep span{color:inherit;opacity:.9}
+.vers{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.vers button{flex:1 1 80px;padding:6px 8px;font-size:14px;display:flex;flex-direction:column;align-items:center;line-height:1.2}.vers small{font-weight:400;color:var(--mut)}
+.t.vfb{background:var(--ok);border-color:var(--ok);color:#fff}.t.vfb span{color:#fff;opacity:.95}
+.t.err{background:var(--ko);border-color:var(--ko);color:#fff}.t.err span{color:#fff;opacity:.95}
 .t.mix{background:var(--ac);border-color:var(--ac);color:#fff}.t.mix span{color:#fff;opacity:.9}
 .hist{margin-top:30px}
 .hist table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
@@ -186,9 +189,167 @@ const MIXEXTRA=[
 ["m","Cronología correcta:",["Renacimiento s. XIV · imprenta s. XV · nueva concepción del universo s. XVII","Renacimiento s. XV · imprenta s. XV · nueva concepción s. XVI","Renacimiento s. XIV · imprenta s. XVI · nueva concepción s. XVII","Renacimiento s. XIV · imprenta s. XV · nueva concepción s. XVI"],0,"Siglo XIV, siglo XV y a partir del siglo XVII."],
 ["m","¿Qué tienen en común Bacon y Galileo?",["Defienden el criterio de autoridad","Critican a Aristóteles: Bacon su lógica, Galileo su física y su cosmos","Los dos escribieron el Novum organum","Los dos defienden el geocentrismo"],1,"Bacon combate la lógica aristotélica; Galileo supera la física aristotélica y contradice su cosmos."]
 ];
+const EXTRA=[
+[[
+["m","El Renacimiento es un periodo...",["histórico-cultural","exclusivamente artístico","solo religioso","solo económico"],0,"Es un periodo histórico-cultural."],
+["v","El Renacimiento se quedó en Italia y no salió de allí.",0,false,"Comenzó en Italia y se extendió por el resto de Europa."],
+["m","Según el texto, la Edad Media y el Renacimiento...",["sienten el mundo de forma distinta y adoptan actitudes diferentes","sienten el mundo igual, pero actúan distinto","son en realidad la misma época","solo se diferencian en el arte"],0,"Son dos épocas distintas que sienten el mundo de forma distinta y adoptan actitudes diferentes ante él."],
+["v","La Edad Media habría sido una época abierta al exterior.",0,false,"El texto dice que fue cerrada sobre sí misma."],
+["m","¿Qué influyó en que fueran dos épocas distintas?",["Transformaciones económicas y sociales","Transformaciones religiosas","Guerras mundiales","Solo cambios artísticos"],0,"Las profundas transformaciones económicas y sociales de los siglos XIV, XV y XVI."],
+["v","El humanismo se forjó en el Renacimiento.",0,true,"En el Renacimiento se forjó esa nueva concepción del mundo y del ser humano."],
+["m","La nueva valoración del ser humano llevó a...",["el cultivo de todo lo humano","el rechazo de la ciencia","una vuelta a la religión medieval","la imitación de los clásicos"],0,"Considerar al ser humano la realidad más valiosa llevó al cultivo de todo lo humano."],
+["m","Los grandes personajes del Renacimiento fueron al mismo tiempo...",["pensadores, artistas y científicos","solo artistas","políticos y militares","sacerdotes y filósofos"],0,"Fueron a la vez pensadores, artistas, científicos..."],
+["v","La vuelta al mundo clásico fue un intento de reencontrar los ideales que inspiraron a los clásicos.",0,true,"Lo dice el texto."],
+["m","Señala la afirmación correcta sobre la vuelta a los clásicos:",["Fue una imitación de su obra","Se volvió a ellos para continuar su obra","Se rechazaron el latín y el griego","Se abandonó la ciencia"],1,"No fue imitación: se volvió a los clásicos para continuar su obra."],
+["v","El estudio de las lenguas clásicas fue uno de los caminos del renacer.",0,true,"Junto con el arte, la poesía y la consideración directa de la naturaleza y la ciencia."]
+],[
+["v","El Renacimiento comenzó en el siglo XV.",0,false,"Comenzó en el siglo XIV."],
+["m","Desde Italia, el Renacimiento se extendió...",["por América","por el resto de Europa","por Asia","solo por Francia"],1,"Por el resto de Europa."],
+["v","Según el texto, en la Edad Media dominaban la ignorancia y la superstición.",0,true,"Es uno de los rasgos que le atribuye el texto."],
+["m","El ser humano del Renacimiento sintió con pasión...",["la religión","la libertad","la tradición","la autoridad"],1,"La libertad. Y recuperó la alegría de vivir."],
+["v","El humanismo supuso una nueva valoración del ser humano.",0,true,"Lo considera la realidad más valiosa."],
+["m","Según el texto, el Renacimiento fue en primer lugar un renacer...",["del arte","del ser humano","de la religión","de la economía"],1,"Un renacer del ser humano."],
+["v","El retorno a la consideración directa de la naturaleza y la ciencia fue uno de los caminos del renacer.",0,true,"Sí, es uno de los cuatro caminos."],
+["m","¿Cuál de estos es un camino del renacer?",["El cultivo de la poesía","La escolástica medieval","La astrología","El criterio de autoridad"],0,"El cultivo de la poesía (y del arte)."],
+["v","Los renacentistas volvieron a los clásicos para imitarlos.",0,false,"No fue imitación: volvieron para continuar su obra."],
+["m","¿En qué siglos se dieron las transformaciones económicas y sociales?",["XIII, XIV y XV","XIV, XV y XVI","XV, XVI y XVII","XIV y XV"],1,"Siglos XIV, XV y XVI."],
+["v","El humanismo considera al ser humano una realidad sin valor especial.",0,false,"Lo considera la realidad más valiosa."]
+]],
+[[
+["v","El desarrollo de las ciudades llevó a la aparición de la burguesía.",0,true,"Y a su consolidación."],
+["m","La burguesía instauró...",["el feudalismo","el capitalismo","la monarquía autoritaria","el comunismo"],1,"Un nuevo sistema económico: el capitalismo."],
+["m","Junto a las monarquías autoritarias aparecieron...",["los Estados nacionales","los feudos","las repúblicas","los imperios coloniales"],0,"Los consiguientes Estados nacionales."],
+["v","El comercio marítimo y los viajes permitieron el descubrimiento del Nuevo Mundo.",0,true,"Lo dice el texto."],
+["m","¿Qué se inventó para la navegación?",["La imprenta","El catalejo","El reloj","La pólvora"],1,"La brújula y el catalejo."],
+["v","En el campo militar se hicieron estudios de balística.",0,true,"Y de resistencia de materiales."],
+["m","¿Qué otra actividad técnica cita el texto?",["La construcción de relojes y autómatas","La construcción de catedrales","Los molinos de viento","El telar mecánico"],0,"La construcción de relojes y autómatas."],
+["v","La imprenta se inventó en el siglo XVI.",0,false,"En el siglo XV."],
+["m","Respecto a la revolución científica, el desarrollo técnico fue...",["una consecuencia","uno de los desencadenantes fundamentales","el único desencadenante","un obstáculo"],1,"Uno de los desencadenantes fundamentales."],
+["v","Las máquinas tuvieron un papel muy importante en la concepción del universo adoptada desde el siglo XVII.",0,true,"Lo dice el texto."]
+],[
+["m","¿Qué nueva clase social apareció?",["La nobleza","La burguesía","El clero","El campesinado"],1,"La burguesía."],
+["v","La burguesía apareció pero no llegó a consolidarse.",0,false,"El texto habla de aparición y consolidación."],
+["v","Primero aparecieron los Estados nacionales y después las monarquías autoritarias.",0,false,"Al revés: monarquías autoritarias y, como consecuencia, Estados nacionales."],
+["m","¿Por qué hubo que desarrollar los sistemas de navegación?",["Por la guerra","Por la importancia del comercio marítimo y de los viajes","Por la imprenta","Por orden de la Iglesia"],1,"Por la gran importancia del comercio marítimo y de los viajes."],
+["v","Según el texto, la brújula se usó en el campo militar.",0,false,"La brújula es de la navegación. En lo militar: pólvora, resistencia de materiales y balística."],
+["m","¿Qué se empezó a utilizar en el campo militar?",["La brújula","La pólvora","El catalejo","La imprenta"],1,"La pólvora."],
+["m","¿Qué estudios se hicieron en el campo militar?",["Resistencia de materiales y balística","Astronomía","Medicina","Anatomía"],0,"Resistencia de materiales y balística."],
+["v","La construcción de autómatas fue una actividad técnica de la época.",0,true,"Junto con los relojes."],
+["m","La imprenta revolucionó...",["la navegación","la difusión de conocimientos","la guerra","la agricultura"],1,"La difusión de conocimientos."],
+["v","La técnica influyó en la concepción del universo adoptada a partir del siglo XV.",0,false,"A partir del siglo XVII."]
+]],
+[[
+["v","En el Renacimiento la observación se valoró como fuente de conocimiento.",0,true,"Es otra característica importante del Renacimiento."],
+["m","El cambio de mentalidad provocó una gran confianza en...",["la autoridad","la razón","la tradición","la fe"],1,"En las posibilidades de la razón."],
+["m","El criterio de autoridad había tenido mucha importancia en...",["el Renacimiento","la Edad Media","la Antigüedad","la Edad Moderna"],1,"En la Edad Media."],
+["v","Según el texto, en esos momentos la autoridad seguía siendo la monarquía.",0,false,"Seguía siendo la Iglesia."],
+["m","¿Quién tematiza más claramente estos planteamientos?",["Galileo","Francis Bacon","Maquiavelo","Descartes"],1,"Francis Bacon."],
+["v","Bacon combate la filosofía platónica.",0,false,"Combate la filosofía aristotélica."],
+["m","En su método, Bacon asciende a las premisas generales...",["de golpe","gradualmente","sin experiencia","por deducción"],1,"Gradualmente, a partir de la experiencia."],
+["m","Tras ascender a las premisas generales, Bacon propone...",["quedarse en lo general","volver al estado sensible y hallar el carácter práctico del conocimiento","abandonar la experiencia","consultar a la autoridad"],1,"Volver al estado sensible y hallar el carácter práctico del conocimiento."],
+["v","En la inducción se construye una primera hipótesis antes de experimentar.",0,true,"Comparar, interpretar, primera hipótesis y experimentación."],
+["m","Según Bacon, la mente humana nos inclina a elegir...",["la verdad y el camino difícil","el error y el camino más fácil","la duda","la fe"],1,"El error y el camino más fácil."],
+["m","Los idola tribu tienen su origen en...",["el egoísmo gregario","el egoísmo personal","el lenguaje","la ideología dominante"],0,"En el egoísmo gregario."],
+["v","Los ídolos del teatro surgen de la aceptación de la ideología dominante en cada momento.",0,true,"Lo dice el texto."]
+],[
+["v","Para los renacentistas, la razón necesita someterse a la autoridad para encontrar la verdad.",0,false,"Puede encontrarla por sí sola si se apoya en la experiencia."],
+["m","¿Qué actitud tuvieron los renacentistas ante el criterio de autoridad?",["Respetuosa","Desdeñosa","Indiferente","Obediente"],1,"Desdeñosa."],
+["v","Los renacentistas se enfrentaron a la Iglesia en numerosas ocasiones.",0,true,"Porque la Iglesia seguía siendo la autoridad."],
+["m","De Aristóteles, Bacon combate especialmente su...",["ética","política","lógica","metafísica"],2,"Su lógica."],
+["v","La obra fundamental de Bacon es el Novum organum.",0,true,"Sí."],
+["m","El método de Bacon comienza por...",["las premisas generales","la experiencia","la autoridad","la hipótesis"],1,"Por la experiencia."],
+["m","El primer paso de la inducción es...",["experimentar","construir una hipótesis","comparar los diferentes casos","interpretar"],2,"Comparar los diferentes casos."],
+["v","Para Bacon, el conocimiento tiene un carácter práctico.",0,true,"Hay que volver al estado sensible y hallar su carácter práctico."],
+["m","¿Qué ídolos proceden de la vida social y del uso del lenguaje?",["Tribu","Caverna","Foro","Teatro"],2,"Los ídolos del foro (idola fori)."],
+["m","Idola specus significa...",["ídolos del foro","ídolos de la caverna","ídolos de la tribu","ídolos del teatro"],1,"Ídolos de la caverna."],
+["v","Los ídolos de la tribu nacen del individualismo.",0,false,"Eso son los de la caverna. Los de la tribu nacen del egoísmo gregario."],
+["m","¿Cuándo hay que eliminar los ídolos?",["Antes de usar el método inductivo","Después de experimentar","Al formular la hipótesis","Nunca"],0,"Antes de iniciar la utilización del método inductivo."]
+]],
+[[
+["m","Los nuevos paradigmas surgieron como consecuencia de...",["los cambios del Renacimiento","la Revolución Francesa","las Cruzadas","la caída de Roma"],0,"Como consecuencia de todos esos cambios."],
+["v","El paradigma mágico-animista resultó ineficaz.",0,true,"Lo dice el texto."],
+["m","¿Qué paradigma dio origen a la ciencia moderna?",["El mágico-animista","El mecanicista","El geocéntrico","El aristotélico"],1,"El mecanicista."],
+["v","Para el paradigma mágico-animista, la naturaleza es una máquina.",0,false,"Es un gran ser animado. La máquina es del mecanicismo."],
+["m","En el paradigma mágico-animista, de la naturaleza también proceden...",["los prodigios y fenómenos extraordinarios","solo las ciencias","las máquinas","las causas eficientes"],0,"Tanto los hechos de la experiencia y las ciencias como los prodigios."],
+["v","Leonardo da Vinci tuvo un papel destacado en la elaboración del paradigma mecanicista.",0,true,"Junto a Copérnico, Kepler y Galileo."],
+["m","¿Quién NO aparece entre los autores del mecanicismo?",["Kepler","Copérnico","Maquiavelo","Galileo"],2,"Maquiavelo no aparece."],
+["v","Galileo dio la formulación más completa del mecanicismo.",0,false,"Galileo sentó sus bases; la formulación más completa es de Descartes."],
+["m","Para el mecanicismo, el universo y cada uno de sus cuerpos son...",["seres animados","puras máquinas","almas","prodigios"],1,"Puras máquinas."],
+["v","El mecanicismo acepta la existencia de fuerzas ocultas.",0,false,"No existen fuerzas ocultas ni fines internos."]
+],[
+["v","La cultura y la ciencia medievales perdieron vigencia de forma repentina.",0,false,"Paulatinamente, poco a poco."],
+["m","Los descubrimientos que sentaron las bases del mecanicismo fueron los de...",["la medicina","la ingeniería","la teología","la astrología"],1,"La ingeniería."],
+["m","Sobre el paradigma mecanicista se levantó...",["el paradigma mágico-animista","el edificio de la ciencia moderna","la Iglesia","la ingeniería"],1,"El edificio de la ciencia moderna."],
+["v","Johannes Kepler tuvo un papel destacado en la elaboración del paradigma mecanicista.",0,true,"Sí, aparece en la lista."],
+["m","¿Quién destacó «sobre todo» en el paradigma mecanicista?",["Descartes","Copérnico","Galileo","Leonardo"],2,"Galileo Galilei."],
+["m","Para el mecanicismo, todo se reduce a...",["materia y forma","alma y cuerpo","extensión y movimiento","fuerza y energía"],2,"Extensión y movimiento."],
+["v","Para el mecanicismo, todos los cambios se explican por causas eficientes.",0,true,"Sí."],
+["m","¿Qué rechaza el mecanicismo?",["Las causas eficientes","Los fines que dirigen internamente los movimientos","La extensión","El movimiento"],1,"Los fines internos y las fuerzas ocultas."],
+["v","En el paradigma mágico-animista, ciencia y prodigios tienen orígenes distintos.",0,false,"Proceden de la misma naturaleza animada."],
+["m","¿Qué papel tuvo Descartes en el mecanicismo?",["Sentó sus bases","Le dio su formulación más completa","Lo rechazó","No aparece"],1,"En él encontró su formulación más completa."]
+]],
+[[
+["v","Según la cosmología aristotélica, todo el universo estaba dentro de una gran esfera.",0,true,"Con las estrellas fijas en su superficie interna."],
+["m","El éter estaba distribuido en...",["esferas planetarias concéntricas en contacto entre sí","órbitas elípticas","nubes","un solo bloque"],0,"En capas esféricas concéntricas en contacto: las esferas planetarias."],
+["v","El éter era generado y mutable.",0,false,"Era puro, inalterable, no generado e inmutable."],
+["m","¿De qué elementos estaba formada la Tierra?",["Éter, agua, aire y fuego","Tierra, agua, aire y fuego","Tierra, agua, éter y fuego","Metal, agua, aire y fuego"],1,"Tierra, agua, aire y fuego."],
+["m","El mundo sublunar es el...",["celeste","terrestre","del éter","de las estrellas"],1,"Sublunar = terrestre."],
+["v","La Iglesia se apoyaba en el heliocentrismo.",0,false,"Se apoyaba en el geocentrismo."],
+["m","Según la visión que apoyaba la Iglesia, el ser humano era...",["el centro de un mundo creado para él","una pieza de una gran máquina","un ser sin importancia","un animal más"],0,"Creado a imagen de Dios, era el centro de un mundo creado para él."],
+["v","Copérnico dio el primer paso hacia el heliocentrismo en el siglo XVI.",0,true,"Sí."],
+["m","La segunda ley de Kepler dice que...",["las órbitas son elípticas","la línea planeta-Sol barre áreas iguales en tiempos iguales","el cuadrado del periodo es proporcional al cubo de la distancia","el Sol gira alrededor de la Tierra"],1,"Áreas iguales en tiempos iguales."],
+["v","La teoría heliocentrista explicaba los movimientos con más sencillez que la geocentrista.",0,true,"Era de una simplicidad enorme."],
+["m","¿Cuál es la objeción del sentido común?",["Si la Tierra se mueve, ¿por qué no lo notamos?","Hay textos bíblicos en contra","Algunas estrellas se ven siempre en el mismo sitio","Júpiter tiene satélites"],0,"Si la Tierra se mueve, ¿cómo es que no nos damos cuenta?"],
+["v","Galileo descubrió que el Sol tenía manchas.",0,true,"Parte del camino astronómico."],
+["m","Según la física de Galileo, un mismo cuerpo...",["solo puede tener un movimiento","puede estar afectado a la vez por varios movimientos","no puede moverse","está siempre en reposo"],1,"Puede estar afectado a la vez por varios movimientos distintos."]
+],[
+["m","¿Cuándo termina la revolución científica?",["A mediados del siglo XVI","A finales del siglo XVII","A principios del siglo XVII","En el siglo XVIII"],1,"A finales del siglo XVII."],
+["v","En la Edad Media, la astronomía se basaba sobre todo en Copérnico.",0,false,"En Aristóteles y Ptolomeo."],
+["m","¿De dónde provenía la base de las afirmaciones medievales sobre los astros?",["De la física y la cosmología aristotélicas","De la Biblia","De Galileo","De la observación con telescopio"],0,"De la física y la cosmología aristotélicas."],
+["v","Los cuatro elementos estaban sometidos a generación y corrupción.",0,true,"A diferencia del éter."],
+["m","El geocentrismo recibe ese nombre porque...",["coloca el Sol en el centro","coloca la Tierra en el centro","dice que las estrellas giran","niega el éter"],1,"Coloca la Tierra en el centro del universo."],
+["v","Copérnico se tomó en serio la idea de Aristarco de Samos después de leerlo.",0,true,"Sí."],
+["m","Según el texto, Copérnico tuvo suficiente...",["dinero","instinto científico","apoyo de la Iglesia","telescopios"],1,"Instinto científico."],
+["v","Kepler dio otro paso importante en el siglo XVI.",0,false,"En el siglo XVII."],
+["v","El mundo culto aceptó con facilidad el heliocentrismo.",0,false,"No lo aceptó con facilidad: suscitaba bastantes objeciones."],
+["m","¿Cuál es la objeción científica?",["Algunas estrellas se ven siempre en la misma posición","No notamos que la Tierra se mueve","Hay textos bíblicos en contra","La Luna tiene mares"],0,"¿Cómo es posible que algunas estrellas se vean siempre en la misma posición?"],
+["m","La observación de Júpiter demostró que...",["no todos los planetas giran en torno a la Tierra","Júpiter tiene manchas","la Luna gira alrededor de Júpiter","la Tierra es el centro"],0,"No todos los planetas giran en torno a la Tierra."],
+["v","Sin una nueva física, el heliocentrismo no se habría impuesto.",0,true,"Porque la física imperante era la aristotélica."],
+["m","En la física de Galileo, el movimiento es...",["un cambio","un estado igual que el reposo","imposible de medir","propio solo del cielo"],1,"Un estado igual que el reposo, con magnitudes cuantificables."]
+]],
+[[
+["v","Durante la vida de Maquiavelo se producen en Italia grandes conmociones políticas.",0,true,"Lo dice el texto."],
+["m","Maquiavelo soñaba con...",["una comunidad política italiana que recuperase el esplendor romano","un imperio europeo","una república griega","una monarquía española"],0,"Una comunidad política italiana que recuperase el antiguo esplendor romano."],
+["m","¿Cómo se llama la postura de Maquiavelo?",["Idealismo político","Realismo político","Absolutismo","Utopía"],1,"Realismo político."],
+["v","El príncipe debe confiar en la bondad de sus súbditos.",0,false,"Debe presuponer que se comportarán siempre con maldad."],
+["v","Para Maquiavelo, el príncipe debe emplear siempre el mal.",0,false,"Solo si es necesario, y sin apartarse del bien."],
+["m","Según el realismo político, la actividad política...",["debe someterse a la moral","fija sus propios límites","depende de la Iglesia","debe atenerse a normas exteriores"],1,"Ella sola fija sus propios límites."],
+["m","Los medios políticos pueden no ser buenos fuera del ámbito de su...",["eficacia","legalidad","moralidad","religión"],0,"De su eficacia."],
+["v","Según Maquiavelo, hay dos tipos de seres humanos.",0,true,"Los que aspiran a mandar y los que prefieren el orden y la seguridad."],
+["m","Los que aspiran a mandar son...",["los súbditos","los príncipes","los burgueses","el clero"],1,"Los príncipes."],
+["m","¿Qué idea tiene Maquiavelo del ser humano?",["Optimista","Pesimista","Neutral","Religiosa"],1,"Pesimista."],
+["v","El príncipe se servirá de la violencia cuando sea necesaria.",0,true,"Sí."]
+],[
+["m","¿En qué año nace Maquiavelo?",["1496","1469","1569","1449"],1,"En 1469, en Florencia."],
+["v","Maquiavelo añoraba el esplendor griego.",0,false,"El romano."],
+["m","Para determinar las condiciones del retorno, Maquiavelo parte de...",["la Biblia","el análisis de la situación actual","Aristóteles","una sociedad ideal"],1,"Del análisis de la situación actual."],
+["v","Maquiavelo se atiene a las circunstancias históricas de su tiempo.",0,true,"Por eso su postura es realista."],
+["m","El príncipe debe presuponer que sus gobernados...",["se comportarán siempre con maldad","serán siempre leales","son buenos por naturaleza","nunca le engañarán"],0,"Que se comportarán siempre con maldad y le engañarán en cuanto puedan."],
+["v","La exigencia de conseguir una convivencia ordenada y libre justifica la actividad política.",0,true,"Sí."],
+["m","¿Cuál es la meta de la actividad política?",["El bien moral","El éxito","La justicia divina","La salvación"],1,"Conseguir el éxito."],
+["v","Para Maquiavelo, los seres humanos cambian sus pasiones con el tiempo.",0,false,"Son siempre los mismos, con las mismas pasiones y motivos."],
+["m","Según Maquiavelo, la naturaleza humana está...",["corrompida","perfecta","en equilibrio","guiada por la razón"],0,"Corrompida."],
+["m","¿Cómo debe ser el príncipe?",["Hábil, astuto y sin escrúpulos morales","Bondadoso y sincero","Religioso y humilde","Débil y prudente"],0,"Hábil, astuto y sin escrúpulos morales."],
+["v","El príncipe halaga al pueblo para poder manejarlo mejor.",0,true,"Sí."],
+["m","La moral, para Maquiavelo, queda relegada al...",["ámbito público","ámbito privado","Estado","ámbito religioso"],1,"Al ámbito privado."]
+]]
+];
+T.forEach((t,i)=>t.v=[t.q,...EXTRA[i]]);
+const ALLQ=T.flatMap(t=>t.v.flat()).concat(MIXEXTRA);
+let fallos=new Set();
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const REP=[0,1,2].map(k=>T.flatMap(t=>t.q.filter((_,i)=>i%3===k)).concat(MIXEXTRA.filter((_,i)=>i%3===k)));
-function mixQs(){let out=[];T.forEach(t=>out.push(...shuffle(t.q).slice(0,4)));return shuffle(out.concat(MIXEXTRA))}
+function mixQs(){let out=[];T.forEach(t=>out.push(...shuffle(t.v.flat()).slice(0,4)));return shuffle(out.concat(MIXEXTRA))}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 let name="",cur=null,qs=[],db=null;
@@ -214,16 +375,23 @@ function drawWho(msg){
   $("pw").onkeydown=e=>{if(e.key==="Enter")$("ok").click()};
 }
 function drawGrid(){
-  $("grid").innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}"><h3>${t.t}</h3><b style="font-size:15px">${t.d}</b><span>${t.q.length} preguntas</span></button>`).join("")
+  $("grid").innerHTML=T.map((t,i)=>`<div class="t"><h3>${t.t}</h3><b style="font-size:15px">${t.d}</b><div class="vers">${t.v.map((q,k)=>`<button data-i="s${i}v${k}">${k?"Versión "+(k+1):"Versión 1"}<small>${q.length} preg.</small></button>`).join("")}</div></div>`).join("")
    +REP.map((r,k)=>`<button class="t rep" data-i="r${k}"><h3>Repaso completo ${k+1}</h3><span>${r.length} preguntas de todo el tema, distintas de los otros repasos</span></button>`).join("")
-   +`<button class="t mix" data-i="mix"><h3>Mix final</h3><span>Preguntas salteadas de todo el tema</span></button>`;
-  $("grid").querySelectorAll(".t").forEach(b=>b.onclick=()=>start(b.dataset.i));
+   +`<button class="t mix" data-i="mix"><h3>Mix final</h3><span>Preguntas salteadas de todo el tema</span></button>`
+   +`<button class="t vfb" data-i="vf"><h3>Mix verdadero o falso</h3><span>30 afirmaciones salteadas de todo el tema</span></button>`
+   +`<button class="t err" data-i="err"><h3>Test de mis fallos</h3><span id="nerr">Solo las preguntas que has fallado y aún no has acertado</span></button>`;
+  $("grid").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>start(b.dataset.i));
 }
 function start(i){
   if(!name){$("nm")&&$("nm").focus();$("hist").textContent="Primero entra con tu usuario y contraseña arriba.";return}
-  const rp=/^r\d$/.test(i)?+i[1]:-1;
-  cur=i==="mix"?{t:"Mix final",i}:rp>=0?{t:"Repaso completo "+(rp+1),i}:Object.assign({i},T[i]);
-  qs=(i==="mix"?mixQs():rp>=0?shuffle(REP[rp]):shuffle(T[i].q)).map(q=>q[0]==="v"?{v:1,p:q[1],o:VF,a:q[3]?0:1,w:q[4]}:{p:q[1],o:q[2],a:q[3],w:q[4]});
+  const rp=/^r\d$/.test(i)?+i[1]:-1, sv=/^s(\d)v(\d)$/.exec(i);
+  let pool;
+  if(i==="mix"){cur={t:"Mix final",i};pool=mixQs()}
+  else if(i==="vf"){cur={t:"Mix verdadero o falso",i};pool=shuffle(ALLQ.filter(q=>q[0]==="v")).slice(0,30)}
+  else if(i==="err"){pool=ALLQ.filter(q=>fallos.has(q[1]));if(!pool.length){$("hist").textContent="No tienes fallos pendientes. ¡Bien!";$("hist").scrollIntoView();return}cur={t:"Test de mis fallos",i};pool=shuffle(pool)}
+  else if(rp>=0){cur={t:"Repaso completo "+(rp+1),i};pool=shuffle(REP[rp])}
+  else{const t=T[+sv[1]],k=+sv[2];cur={t:k?t.t+" · versión "+(k+1):t.t,i};pool=shuffle(t.v[k])}
+  qs=pool.map(q=>q[0]==="v"?{v:1,p:q[1],o:VF,a:q[3]?0:1,w:q[4]}:{p:q[1],o:q[2],a:q[3],w:q[4]});
   $("home").style.display="none";$("res").style.display="none";const z=$("quiz");z.style.display="block";
   z.innerHTML=`<div class="top"><h2 style="font-size:24px">${cur.t}</h2><span class="prog" id="prog">0 / ${qs.length} respondidas</span></div>`
    +qs.map((q,k)=>`<div class="q"><div class="n">${k+1}. ${q.v?"Verdadero o falso":"Elige la correcta"}</div><p>${esc(q.p)}</p><div class="${q.v?"vf":""}">`
@@ -236,7 +404,7 @@ function finish(){
   const z=$("quiz");let ok=[],ko=[];
   qs.forEach((q,k)=>{const c=z.querySelector(`input[name=q${k}]:checked`);const r=c?+c.value:-1;(r===q.a?ok:ko).push({q,r,k})});
   const rec={name,test:cur.t,ok:ok.length,total:qs.length,date:new Date().toLocaleString("es-ES")};
-  save(rec);
+  save(rec);syncFallos(ok.map(x=>x.q.p),ko.map(x=>x.q.p));
   z.style.display="none";const R=$("res");R.style.display="block";
   const card=(x,good)=>`<div class="r ${good?"ok":"ko"}"><p>${x.k+1}. ${esc(x.q.p)}</p>`
     +(good?`<div class="a">✓ ${esc(x.q.o[x.q.a])}</div>`
@@ -257,7 +425,21 @@ async function save(rec){
   const{error}=await sb.from("resultados").insert({usuario:name,test:rec.test,aciertos:rec.ok,total:rec.total});
   if(error)console.log(error.message);
 }
+async function loadFallos(){
+  fallos=new Set();
+  if(sb&&name){const{data}=await sb.from("fallos").select("pregunta");if(data)data.forEach(r=>fallos.add(r.pregunta))}
+  const n=$("nerr");if(n)n.textContent=fallos.size?`${fallos.size} preguntas falladas pendientes`:"Solo las preguntas que has fallado y aún no has acertado";
+}
+async function syncFallos(good,bad){
+  bad.forEach(p=>fallos.add(p));good.forEach(p=>fallos.delete(p));
+  if(!sb)return;
+  try{
+    if(bad.length)await sb.from("fallos").upsert(bad.map(p=>({pregunta:p})),{onConflict:"user_id,pregunta"});
+    if(good.length)await sb.from("fallos").delete().in("pregunta",good);
+  }catch(e){}
+}
 async function drawHist(){
+  loadFallos();
   const H=$("hist");if(!name){H.textContent="Entra con tu usuario para ver tu historial.";return}
   H.textContent="Cargando…";
   const{data,error}=await sb.from("resultados").select("test,aciertos,total,creado").order("creado",{ascending:false});
