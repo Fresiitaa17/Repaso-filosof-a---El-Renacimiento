@@ -23,7 +23,7 @@ header h1{font-size:clamp(30px,6vw,46px)}
 header p{margin:6px 0 0;opacity:.9}
 .who{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .who input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid transparent;min-height:44px;flex:1 1 200px;max-width:320px}
-.keep{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}.keep input{width:18px;height:18px}
+.who .keep{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer;white-space:nowrap;flex:none}.who .keep input{flex:none;width:18px;height:18px;min-height:0;max-width:none;padding:0;margin:0;border:0;accent-color:var(--ac)}
 .who b{font-size:18px}
 </style>
 <header><div class="w">
@@ -119,14 +119,14 @@ const T=[
 ["v","El humanismo es una nueva concepción solo del mundo.",0,false,"Es una nueva concepción del mundo Y del ser humano."],
 ["v","El Renacimiento fue, en primer lugar, un renacer del ser humano.",0,true,"Lo dice el texto: es su rasgo principal."],
 ["m","La vuelta al mundo clásico consistió en...",["imitar fielmente a griegos y romanos","volver a los clásicos para continuar su obra","sustituir la religión por la mitología clásica","copiar el arte clásico"],1,"No fue una imitación: se volvió a los clásicos para reencontrar sus ideales y continuar su obra."],
-["m","¿Cuál NO es uno de los caminos de este renacer?",["El estudio de las lenguas clásicas","El cultivo del arte y la poesía","El retorno a la consideración directa de la naturaleza y la ciencia","El estudio de la teología medieval"],3,"Los caminos son: lenguas clásicas, arte, poesía y consideración directa de la naturaleza y la ciencia."],
+["m","¿Cuál NO es uno de los caminos del renacer humanista?",["El estudio de las lenguas clásicas","El cultivo del arte y la poesía","El retorno a la consideración directa de la naturaleza y la ciencia","El estudio de la teología medieval"],3,"Los caminos son: lenguas clásicas, arte, poesía y consideración directa de la naturaleza y la ciencia."],
 ["v","Los grandes personajes del Renacimiento fueron a la vez pensadores, artistas y científicos.",0,true,"Así lo dice el texto, por el cultivo de todo lo humano."]
 ]},
 {t:"Test 2",d:"El desarrollo técnico",q:[
-["m","¿Qué secuencia es correcta?",["Burguesía → ciudades → capitalismo","Ciudades → capitalismo → burguesía","Ciudades → burguesía → capitalismo","Capitalismo → ciudades → burguesía"],2,"El desarrollo de las ciudades llevó a la burguesía, que instauró el capitalismo."],
+["m","¿Qué secuencia sobre los cambios sociales del Renacimiento es correcta?",["Burguesía → ciudades → capitalismo","Ciudades → capitalismo → burguesía","Ciudades → burguesía → capitalismo","Capitalismo → ciudades → burguesía"],2,"El desarrollo de las ciudades llevó a la burguesía, que instauró el capitalismo."],
 ["v","La nobleza instauró el capitalismo.",0,false,"Lo instauró la burguesía."],
 ["v","Los Estados nacionales dieron lugar a las monarquías autoritarias.",0,false,"Al revés: aparecieron las monarquías autoritarias y los consiguientes (como consecuencia) Estados nacionales."],
-["m","El texto dice que la burguesía...",["apareció, pero no llegó a consolidarse","apareció y se consolidó","ya existía y se debilitó","se consolidó en el campo"],1,"El texto habla de «aparición y consolidación» de la burguesía."],
+["m","Sobre la burguesía, el texto dice que...",["apareció, pero no llegó a consolidarse","apareció y se consolidó","ya existía y se debilitó","se consolidó en el campo"],1,"El texto habla de «aparición y consolidación» de la burguesía."],
 ["m","¿Qué hizo necesario desarrollar los sistemas de navegación?",["La invención de la imprenta","La importancia del comercio marítimo y de los viajes","El uso de la pólvora","Las monarquías autoritarias"],1,"Por la gran importancia del comercio marítimo y de los viajes (que permitieron descubrir el Nuevo Mundo)."],
 ["m","¿Qué dos inventos de navegación cita el texto?",["Brújula y astrolabio","Catalejo y sextante","Brújula y catalejo","Imprenta y brújula"],2,"La brújula y el catalejo."],
 ["v","La pólvora se empezó a utilizar en el campo de la navegación.",0,false,"Fue en el campo militar, junto con estudios de resistencia de materiales y balística."],
@@ -140,7 +140,7 @@ const T=[
 ["m","¿Qué se valoró como fuente de conocimiento en el Renacimiento?",["La tradición","La autoridad","La observación","La revelación"],2,"La observación."],
 ["m","La razón puede encontrar la verdad por sí sola, sin someterse a la autoridad...",["siempre","cuando se apoya en la experiencia","cuando la Iglesia lo permite","cuando sigue a Aristóteles"],1,"Solo cuando se apoya en la experiencia."],
 ["v","Los pensadores renacentistas respetaron el criterio de autoridad.",0,false,"Tuvieron una actitud desdeñosa (de desprecio) ante él."],
-["v","Como la autoridad seguía siendo la Iglesia, se enfrentaron a ella en numerosas ocasiones.",0,true,"Lo dice el texto."],
+["v","Como la autoridad seguía siendo la Iglesia, los pensadores renacentistas se enfrentaron a ella en numerosas ocasiones.",0,true,"Lo dice el texto."],
 ["m","¿Qué combate Bacon especialmente?",["La ética platónica","La lógica aristotélica","La física de Galileo","La teología medieval"],1,"La filosofía aristotélica, especialmente su lógica."],
 ["m","Según Bacon, la lógica aristotélica había imposibilitado el progreso de...",["la ciencia teórica","la ciencia aplicada","la religión","la política"],1,"De la ciencia aplicada."],
 ["m","La obra fundamental de Bacon es...",["Organon","De revolutionibus","Novum organum","Astronomia nova"],2,"Novum organum («nuevo instrumento»). El Organon es de Aristóteles."],
@@ -179,7 +179,7 @@ const T=[
 ["m","Kepler publicó sus leyes en el siglo XVII en...",["De revolutionibus","Astronomia nova","Novum organum","Organon"],1,"Astronomia nova."],
 ["m","Primera ley de Kepler:",["Órbitas circulares con el Sol en el centro","Órbitas elípticas con el Sol en uno de los focos","Áreas iguales en tiempos iguales","Cuadrado del periodo proporcional al cubo de la distancia"],1,"Órbitas elípticas, con el Sol en uno de los focos."],
 ["v","Según la tercera ley, el cubo del periodo es proporcional al cuadrado de la distancia media.",0,false,"Al revés: el cuadrado del periodo es proporcional al cubo de la distancia media."],
-["m","¿Cuál fue sobre todo la objeción al heliocentrismo?",["La del sentido común","La religiosa","La científica","La política"],2,"«Sobre todo» las dificultades científicas: ¿por qué algunas estrellas se ven siempre en la misma posición?"],
+["m","¿Qué tipo de objeción al heliocentrismo fue la más importante («sobre todo»)?",["La del sentido común","La religiosa","La científica","La política"],2,"«Sobre todo» las dificultades científicas: ¿por qué algunas estrellas se ven siempre en la misma posición?"],
 ["v","Las Sagradas Escrituras, tomadas literalmente, contradicen la teoría kepleriana.",0,false,"El texto dice la teoría copernicana."],
 ["m","¿Cuántos cuerpos vio Galileo girar alrededor de Júpiter?",["Dos","Tres","Cuatro","Seis"],2,"Cuatro: no todos los planetas giran en torno a la Tierra."],
 ["v","Los «mares y océanos» de la Luna confirmaron la división aristotélica del cosmos.",0,false,"La contradijeron: cielo y Tierra no son de sustancias distintas."],
@@ -191,23 +191,23 @@ const T=[
 ["m","Maquiavelo nació en...",["Roma, 1469","Florencia, 1496","Florencia, 1469","Venecia, 1469"],2,"En Florencia en 1469."],
 ["m","Maquiavelo añoraba el antiguo esplendor...",["griego","romano","medieval","egipcio"],1,"El romano, y soñaba con una comunidad política italiana que lo recuperara."],
 ["v","Maquiavelo parte de cómo debería ser una sociedad ideal.",0,false,"Parte del análisis de la situación actual: se atiene a las circunstancias históricas (realismo político)."],
-["v","El príncipe debe presuponer que los gobernados se comportarán siempre con maldad.",0,true,"Y que le engañarán en la primera ocasión que puedan."],
+["v","Según Maquiavelo, el príncipe debe presuponer que los gobernados se comportarán siempre con maldad.",0,true,"Y que le engañarán en la primera ocasión que puedan."],
 ["m","Sobre el bien y el mal, el príncipe...",["debe apartarse del bien","no debe apartarse del bien, pero debe emplear el mal si es necesario","debe emplear siempre el mal","debe actuar siempre según la moral"],1,"No debe apartarse del bien, pero para conseguirlo debe emplear el mal si es necesario."],
-["v","La actividad política debe atenerse a normas exteriores que la justifiquen.",0,false,"No las necesita: ella sola fija sus propios límites."],
-["m","¿Qué justifica la actividad política?",["La salvación del alma","Conseguir una convivencia ordenada y libre","La riqueza del príncipe","La obediencia a la Iglesia"],1,"La exigencia de conseguir una convivencia ordenada y libre."],
-["m","La meta de la actividad política es...",["el bien moral","el éxito","la verdad","la paz eterna"],1,"El éxito, con medios que pueden no ser buenos fuera de su eficacia."],
+["v","Para Maquiavelo, la actividad política debe atenerse a normas exteriores que la justifiquen.",0,false,"No las necesita: ella sola fija sus propios límites."],
+["m","Según Maquiavelo, ¿qué justifica la actividad política?",["La salvación del alma","Conseguir una convivencia ordenada y libre","La riqueza del príncipe","La obediencia a la Iglesia"],1,"La exigencia de conseguir una convivencia ordenada y libre."],
+["m","Para Maquiavelo, la meta de la actividad política es...",["el bien moral","el éxito","la verdad","la paz eterna"],1,"El éxito, con medios que pueden no ser buenos fuera de su eficacia."],
 ["v","Para Maquiavelo, los seres humanos cambian según la época.",0,false,"Son siempre los mismos, con las mismas pasiones y motivos."],
-["m","Los que prefieren el orden y la seguridad son...",["los príncipes","los súbditos","los nobles","los burgueses"],1,"Los súbditos. Los que aspiran a mandar son los príncipes."],
-["m","¿Cómo se mantiene el orden en la sociedad?",["Con la educación","Con el diálogo","Solo con la fuerza y la coacción","Con la religión"],2,"Solo con la fuerza y la coacción, por su visión pesimista."],
-["v","El príncipe debe tener escrúpulos morales.",0,false,"No debe sentir escrúpulos morales; debe ser hábil y astuto."],
-["m","El príncipe halaga al pueblo para...",["que le quiera","manejarlo mejor","hacerlo feliz","evitar la violencia"],1,"Para poder manejarlo mejor."],
+["m","Según Maquiavelo, los que prefieren el orden y la seguridad son...",["los príncipes","los súbditos","los nobles","los burgueses"],1,"Los súbditos. Los que aspiran a mandar son los príncipes."],
+["m","Según Maquiavelo, ¿cómo se mantiene el orden en la sociedad?",["Con la educación","Con el diálogo","Solo con la fuerza y la coacción","Con la religión"],2,"Solo con la fuerza y la coacción, por su visión pesimista."],
+["v","Según Maquiavelo, el príncipe debe tener escrúpulos morales.",0,false,"No debe sentir escrúpulos morales; debe ser hábil y astuto."],
+["m","Según Maquiavelo, el príncipe halaga al pueblo para...",["que le quiera","manejarlo mejor","hacerlo feliz","evitar la violencia"],1,"Para poder manejarlo mejor."],
 ["v","Maquiavelo elimina la moral por completo.",0,false,"La deja relegada al ámbito privado."]
 ]}
 ];
 const MIXEXTRA=[
 ["m","¿Qué autor del tema NO aparece entre los que elaboraron el paradigma mecanicista?",["Kepler","Copérnico","Francis Bacon","Leonardo"],2,"Bacon sale en el apartado de la observación y la autoridad, no en el mecanicismo."],
 ["v","Galileo sentó las bases del paradigma mecanicista y demostró la verdad del heliocentrismo.",0,true,"Las dos cosas son ciertas según el texto."],
-["m","Cronología correcta:",["Renacimiento s. XIV · imprenta s. XV · nueva concepción del universo s. XVII","Renacimiento s. XV · imprenta s. XV · nueva concepción s. XVI","Renacimiento s. XIV · imprenta s. XVI · nueva concepción s. XVII","Renacimiento s. XIV · imprenta s. XV · nueva concepción s. XVI"],0,"Siglo XIV, siglo XV y a partir del siglo XVII."],
+["m","¿Qué cronología del tema es correcta?",["Renacimiento s. XIV · imprenta s. XV · nueva concepción del universo s. XVII","Renacimiento s. XV · imprenta s. XV · nueva concepción s. XVI","Renacimiento s. XIV · imprenta s. XVI · nueva concepción s. XVII","Renacimiento s. XIV · imprenta s. XV · nueva concepción s. XVI"],0,"Siglo XIV, siglo XV y a partir del siglo XVII."],
 ["m","¿Qué tienen en común Bacon y Galileo?",["Defienden el criterio de autoridad","Critican a Aristóteles: Bacon su lógica, Galileo su física y su cosmos","Los dos escribieron el Novum organum","Los dos defienden el geocentrismo"],1,"Bacon combate la lógica aristotélica; Galileo supera la física aristotélica y contradice su cosmos."]
 ];
 const EXTRA=[
@@ -216,7 +216,7 @@ const EXTRA=[
 ["v","El Renacimiento se quedó en Italia y no salió de allí.",0,false,"Comenzó en Italia y se extendió por el resto de Europa."],
 ["m","Según el texto, la Edad Media y el Renacimiento...",["sienten el mundo de forma distinta y adoptan actitudes diferentes","sienten el mundo igual, pero actúan distinto","son en realidad la misma época","solo se diferencian en el arte"],0,"Son dos épocas distintas que sienten el mundo de forma distinta y adoptan actitudes diferentes ante él."],
 ["v","La Edad Media habría sido una época abierta al exterior.",0,false,"El texto dice que fue cerrada sobre sí misma."],
-["m","¿Qué influyó en que fueran dos épocas distintas?",["Transformaciones económicas y sociales","Transformaciones religiosas","Guerras mundiales","Solo cambios artísticos"],0,"Las profundas transformaciones económicas y sociales de los siglos XIV, XV y XVI."],
+["m","¿Qué influyó en que la Edad Media y el Renacimiento fueran dos épocas distintas?",["Transformaciones económicas y sociales","Transformaciones religiosas","Guerras mundiales","Solo cambios artísticos"],0,"Las profundas transformaciones económicas y sociales de los siglos XIV, XV y XVI."],
 ["v","El humanismo se forjó en el Renacimiento.",0,true,"En el Renacimiento se forjó esa nueva concepción del mundo y del ser humano."],
 ["m","La nueva valoración del ser humano llevó a...",["el cultivo de todo lo humano","el rechazo de la ciencia","una vuelta a la religión medieval","la imitación de los clásicos"],0,"Considerar al ser humano la realidad más valiosa llevó al cultivo de todo lo humano."],
 ["m","Los grandes personajes del Renacimiento fueron al mismo tiempo...",["pensadores, artistas y científicos","solo artistas","políticos y militares","sacerdotes y filósofos"],0,"Fueron a la vez pensadores, artistas, científicos..."],
@@ -241,9 +241,9 @@ const EXTRA=[
 ["m","La burguesía instauró...",["el feudalismo","el capitalismo","la monarquía autoritaria","el comunismo"],1,"Un nuevo sistema económico: el capitalismo."],
 ["m","Junto a las monarquías autoritarias aparecieron...",["los Estados nacionales","los feudos","las repúblicas","los imperios coloniales"],0,"Los consiguientes Estados nacionales."],
 ["v","El comercio marítimo y los viajes permitieron el descubrimiento del Nuevo Mundo.",0,true,"Lo dice el texto."],
-["m","¿Qué se inventó para la navegación?",["La imprenta","El catalejo","El reloj","La pólvora"],1,"La brújula y el catalejo."],
+["m","¿Cuál de estos inventos se creó para la navegación?",["La imprenta","El catalejo","El reloj","La pólvora"],1,"La brújula y el catalejo."],
 ["v","En el campo militar se hicieron estudios de balística.",0,true,"Y de resistencia de materiales."],
-["m","¿Qué otra actividad técnica cita el texto?",["La construcción de relojes y autómatas","La construcción de catedrales","Los molinos de viento","El telar mecánico"],0,"La construcción de relojes y autómatas."],
+["m","Además de la navegación y la guerra, ¿qué otra actividad técnica cita el texto?",["La construcción de relojes y autómatas","La construcción de catedrales","Los molinos de viento","El telar mecánico"],0,"La construcción de relojes y autómatas."],
 ["v","La imprenta se inventó en el siglo XVI.",0,false,"En el siglo XV."],
 ["m","Respecto a la revolución científica, el desarrollo técnico fue...",["una consecuencia","uno de los desencadenantes fundamentales","el único desencadenante","un obstáculo"],1,"Uno de los desencadenantes fundamentales."],
 ["v","Las máquinas tuvieron un papel muy importante en la concepción del universo adoptada desde el siglo XVII.",0,true,"Lo dice el texto."]
@@ -261,10 +261,10 @@ const EXTRA=[
 ]],
 [[
 ["v","En el Renacimiento la observación se valoró como fuente de conocimiento.",0,true,"Es otra característica importante del Renacimiento."],
-["m","El cambio de mentalidad provocó una gran confianza en...",["la autoridad","la razón","la tradición","la fe"],1,"En las posibilidades de la razón."],
+["m","La valoración de la observación (el cambio de mentalidad del Renacimiento) provocó una gran confianza en...",["la autoridad","la razón","la tradición","la fe"],1,"En las posibilidades de la razón."],
 ["m","El criterio de autoridad había tenido mucha importancia en...",["el Renacimiento","la Edad Media","la Antigüedad","la Edad Moderna"],1,"En la Edad Media."],
-["v","Según el texto, en esos momentos la autoridad seguía siendo la monarquía.",0,false,"Seguía siendo la Iglesia."],
-["m","¿Quién tematiza más claramente estos planteamientos?",["Galileo","Francis Bacon","Maquiavelo","Descartes"],1,"Francis Bacon."],
+["v","Según el texto, en el Renacimiento la autoridad seguía siendo la monarquía.",0,false,"Seguía siendo la Iglesia."],
+["m","¿Quién tematiza más claramente la valoración de la observación y la crítica al criterio de autoridad?",["Galileo","Francis Bacon","Maquiavelo","Descartes"],1,"Francis Bacon."],
 ["v","Bacon combate la filosofía platónica.",0,false,"Combate la filosofía aristotélica."],
 ["m","En su método, Bacon asciende a las premisas generales...",["de golpe","gradualmente","sin experiencia","por deducción"],1,"Gradualmente, a partir de la experiencia."],
 ["m","Tras ascender a las premisas generales, Bacon propone...",["quedarse en lo general","volver al estado sensible y hallar el carácter práctico del conocimiento","abandonar la experiencia","consultar a la autoridad"],1,"Volver al estado sensible y hallar el carácter práctico del conocimiento."],
@@ -342,26 +342,26 @@ const EXTRA=[
 ["v","Durante la vida de Maquiavelo se producen en Italia grandes conmociones políticas.",0,true,"Lo dice el texto."],
 ["m","Maquiavelo soñaba con...",["una comunidad política italiana que recuperase el esplendor romano","un imperio europeo","una república griega","una monarquía española"],0,"Una comunidad política italiana que recuperase el antiguo esplendor romano."],
 ["m","¿Cómo se llama la postura de Maquiavelo?",["Idealismo político","Realismo político","Absolutismo","Utopía"],1,"Realismo político."],
-["v","El príncipe debe confiar en la bondad de sus súbditos.",0,false,"Debe presuponer que se comportarán siempre con maldad."],
+["v","Según Maquiavelo, el príncipe debe confiar en la bondad de sus súbditos.",0,false,"Debe presuponer que se comportarán siempre con maldad."],
 ["v","Para Maquiavelo, el príncipe debe emplear siempre el mal.",0,false,"Solo si es necesario, y sin apartarse del bien."],
 ["m","Según el realismo político, la actividad política...",["debe someterse a la moral","fija sus propios límites","depende de la Iglesia","debe atenerse a normas exteriores"],1,"Ella sola fija sus propios límites."],
-["m","Los medios políticos pueden no ser buenos fuera del ámbito de su...",["eficacia","legalidad","moralidad","religión"],0,"De su eficacia."],
+["m","Para Maquiavelo, los medios políticos pueden no ser buenos fuera del ámbito de su...",["eficacia","legalidad","moralidad","religión"],0,"De su eficacia."],
 ["v","Según Maquiavelo, hay dos tipos de seres humanos.",0,true,"Los que aspiran a mandar y los que prefieren el orden y la seguridad."],
-["m","Los que aspiran a mandar son...",["los súbditos","los príncipes","los burgueses","el clero"],1,"Los príncipes."],
+["m","Según Maquiavelo, los que aspiran a mandar son...",["los súbditos","los príncipes","los burgueses","el clero"],1,"Los príncipes."],
 ["m","¿Qué idea tiene Maquiavelo del ser humano?",["Optimista","Pesimista","Neutral","Religiosa"],1,"Pesimista."],
-["v","El príncipe se servirá de la violencia cuando sea necesaria.",0,true,"Sí."]
+["v","Según Maquiavelo, el príncipe se servirá de la violencia cuando sea necesaria.",0,true,"Sí."]
 ],[
 ["m","¿En qué año nace Maquiavelo?",["1496","1469","1569","1449"],1,"En 1469, en Florencia."],
 ["v","Maquiavelo añoraba el esplendor griego.",0,false,"El romano."],
 ["m","Para determinar las condiciones del retorno, Maquiavelo parte de...",["la Biblia","el análisis de la situación actual","Aristóteles","una sociedad ideal"],1,"Del análisis de la situación actual."],
 ["v","Maquiavelo se atiene a las circunstancias históricas de su tiempo.",0,true,"Por eso su postura es realista."],
-["m","El príncipe debe presuponer que sus gobernados...",["se comportarán siempre con maldad","serán siempre leales","son buenos por naturaleza","nunca le engañarán"],0,"Que se comportarán siempre con maldad y le engañarán en cuanto puedan."],
+["m","Según Maquiavelo, el príncipe debe presuponer que sus gobernados...",["se comportarán siempre con maldad","serán siempre leales","son buenos por naturaleza","nunca le engañarán"],0,"Que se comportarán siempre con maldad y le engañarán en cuanto puedan."],
 ["v","La exigencia de conseguir una convivencia ordenada y libre justifica la actividad política.",0,true,"Sí."],
-["m","¿Cuál es la meta de la actividad política?",["El bien moral","El éxito","La justicia divina","La salvación"],1,"Conseguir el éxito."],
+["m","Para Maquiavelo, ¿cuál es la meta de la actividad política?",["El bien moral","El éxito","La justicia divina","La salvación"],1,"Conseguir el éxito."],
 ["v","Para Maquiavelo, los seres humanos cambian sus pasiones con el tiempo.",0,false,"Son siempre los mismos, con las mismas pasiones y motivos."],
 ["m","Según Maquiavelo, la naturaleza humana está...",["corrompida","perfecta","en equilibrio","guiada por la razón"],0,"Corrompida."],
-["m","¿Cómo debe ser el príncipe?",["Hábil, astuto y sin escrúpulos morales","Bondadoso y sincero","Religioso y humilde","Débil y prudente"],0,"Hábil, astuto y sin escrúpulos morales."],
-["v","El príncipe halaga al pueblo para poder manejarlo mejor.",0,true,"Sí."],
+["m","Según Maquiavelo, ¿cómo debe ser el príncipe?",["Hábil, astuto y sin escrúpulos morales","Bondadoso y sincero","Religioso y humilde","Débil y prudente"],0,"Hábil, astuto y sin escrúpulos morales."],
+["v","Según Maquiavelo, el príncipe halaga al pueblo para poder manejarlo mejor.",0,true,"Sí."],
 ["m","La moral, para Maquiavelo, queda relegada al...",["ámbito público","ámbito privado","Estado","ámbito religioso"],1,"Al ámbito privado."]
 ]]
 ];
@@ -455,7 +455,7 @@ const REPNEW=[[
 ["m","¿Qué descubrió Galileo en el Sol?",["Que era de éter","Que tenía manchas","Que giraba alrededor de la Tierra","Que tenía mares"],1,"Que tenía manchas."],
 ["v","Para Galileo, en el movimiento intervienen magnitudes físicas cuantificables.",0,true,"El movimiento es un estado, igual que el reposo, con magnitudes medibles."],
 ["m","¿Qué añoraba Maquiavelo?",["El esplendor griego","El antiguo esplendor romano","La Edad Media","El poder de la Iglesia"],1,"El antiguo esplendor romano."],
-["v","Maquiavelo piensa que el príncipe debe suponer que le engañarán en la primera ocasión.",0,true,"Debe presuponer maldad y engaño en los gobernados."],
+["v","Maquiavelo piensa que el príncipe debe suponer que los gobernados le engañarán en la primera ocasión que puedan.",0,true,"Debe presuponer maldad y engaño en los gobernados."],
 ["m","¿Qué justifica la actividad política para Maquiavelo?",["La salvación","Conseguir una convivencia ordenada y libre","El enriquecimiento del príncipe","La voluntad de la Iglesia"],1,"La exigencia de conseguir una convivencia ordenada y libre."],
 ["v","Según Maquiavelo, el príncipe está más allá del bien y del mal.",0,true,"Y deja la moral relegada al ámbito privado."]
 ],[
@@ -463,8 +463,8 @@ const REPNEW=[[
 ["m","¿Qué influyó en las distintas actitudes de la Edad Media y el Renacimiento?",["Las guerras de religión","Las transformaciones económicas y sociales","El descubrimiento de América","La peste"],1,"Las profundas transformaciones económicas y sociales de los siglos XIV, XV y XVI."],
 ["m","¿Cómo se llama la nueva concepción del mundo y del ser humano del Renacimiento?",["Mecanicismo","Humanismo","Realismo","Escolástica"],1,"Humanismo."],
 ["v","El estudio de las lenguas clásicas fue un camino del renacer humanista.",0,true,"Junto al arte, la poesía y la ciencia."],
-["m","¿Qué sistema económico nuevo aparece?",["Feudalismo","Capitalismo","Socialismo","Mercantilismo agrario"],1,"El capitalismo, instaurado por la burguesía."],
-["v","Los relojes y los autómatas no aparecen en el tema.",0,false,"Su construcción fue otra actividad técnica de la época."],
+["m","¿Qué sistema económico nuevo aparece en el Renacimiento?",["Feudalismo","Capitalismo","Socialismo","Mercantilismo agrario"],1,"El capitalismo, instaurado por la burguesía."],
+["v","La construcción de relojes y autómatas no fue una actividad técnica del Renacimiento.",0,false,"Sí lo fue: el tema la cita como otra actividad técnica de la época."],
 ["m","¿Qué siglo indica el tema para la imprenta?",["XIV","XV","XVI","XVII"],1,"El siglo XV."],
 ["v","Los pensadores renacentistas valoraron mucho el criterio de autoridad.",0,false,"Tuvieron una actitud desdeñosa hacia él."],
 ["m","¿Cuál es la obra fundamental de Francis Bacon?",["Organon","Novum organum","Astronomia nova","Discurso del método"],1,"Novum organum."],
@@ -484,7 +484,7 @@ const REPNEW=[[
 ["m","¿Qué afirma el principio de inercia?",["Todo cuerpo acaba parándose","Un cuerpo en movimiento sigue de modo uniforme hasta el infinito si nada le modifica","Los cuerpos pesados caen antes","El reposo es el estado natural"],1,"Un cuerpo puesto en movimiento continúa así de modo uniforme si nada le modifica."],
 ["m","¿Dónde y cuándo nace Maquiavelo?",["Roma, 1469","Florencia, 1469","Florencia, 1496","Venecia, 1496"],1,"En Florencia, en 1469."],
 ["v","Para Maquiavelo, los seres humanos buscan satisfacer sus pasiones a toda costa.",0,true,"Porque su naturaleza está corrompida."],
-["m","¿Para qué halaga el príncipe al pueblo?",["Para que le quiera","Para manejarlo mejor","Para hacerlo feliz","Para evitar la guerra"],1,"Para poder manejarlo mejor."]
+["m","Según Maquiavelo, ¿para qué halaga el príncipe al pueblo?",["Para que le quiera","Para manejarlo mejor","Para hacerlo feliz","Para evitar la guerra"],1,"Para poder manejarlo mejor."]
 ]];
 const ALLQ=T.flatMap(t=>t.v.flat()).concat(MIXEXTRA,MIXNEW,VFNEW,...REPNEW);
 let fallos=new Set();
