@@ -96,7 +96,8 @@ header p{margin:6px 0 0;opacity:.9}
 .r p{margin:0 0 6px;font-weight:700}
 .r .a{font-size:15px;margin:2px 0}
 .ia{margin-top:10px}.iab{font-size:14px;min-height:38px;padding:6px 12px}.ilog{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.imsg{padding:8px 12px;border-radius:12px;font-size:15px;max-width:90%;white-space:pre-wrap}.imsg.me{align-self:flex-end;background:var(--blue);color:light-dark(#fff,#0c1430)}.imsg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--ln)}.iform{display:flex;gap:8px}.iform input{flex:1;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid var(--ln);background:var(--card);color:var(--ink)}
-.ext{margin-top:10px}.ext summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:32px}.ext p{margin:6px 0;font-weight:400;font-size:15px}.cita{margin-top:8px;padding:10px 12px;border-left:4px solid var(--ac);background:var(--card);border-radius:8px;font-size:15px}.cita p{font-style:italic}
+.ext{margin-top:10px}.ext summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:32px}.ext p{margin:6px 0;font-weight:400;font-size:15px}.gw{text-decoration:underline dotted;text-underline-offset:3px}.gw sup{color:var(--ac);font-weight:700}.glos{margin-top:10px;padding:10px 12px;background:light-dark(#fff8e6,#2a2614);border-radius:8px;font-size:14.5px}.glos p{margin:4px 0;font-size:14.5px}
+.cita{margin-top:8px;padding:10px 12px;border-left:4px solid var(--ac);background:var(--card);border-radius:8px;font-size:15px}.cita p{font-style:italic}
 .r .why{font-size:15px;margin-top:8px;padding-top:8px;border-top:1px dashed currentColor}
 </style>
 <main class="w" id="res"></main>
@@ -448,6 +449,77 @@ function refs(q){
   sc.sort((a,b)=>b[0]-a[0]);const top=sc.filter((x,j)=>x[0]>=2&&(j===0||x[0]>=sc[0][0]*0.75)).slice(0,2).map(x=>x[1]).sort((a,b)=>a-b);
   return top.map(i=>TEMA[i]);
 }
+const GLOS=[
+["balística","Estudio del movimiento de los proyectiles (balas de cañón, flechas…): su trayectoria y dónde caen."],
+["resistencia de materiales","Estudio de cuánto aguanta un material (golpes, peso, explosiones) antes de romperse."],
+["autómata","Máquina que se mueve sola imitando a una persona o un animal, como un muñeco mecánico."],
+["catalejo","Tubo con lentes para ver objetos lejanos; un telescopio sencillo."],
+["burguesía","Clase social de las ciudades: comerciantes, banqueros y artesanos con negocio propio."],
+["capitalismo","Sistema económico basado en invertir dinero (capital) para obtener más dinero."],
+["monarquías autoritarias","Reinos en los que el rey concentra el poder y lo impone sobre los nobles."],
+["estados nacionales","Territorios unidos bajo un solo poder, leyes y ejército: el origen de los países actuales."],
+["consiguientes","Que vienen después, como consecuencia de otra cosa."],
+["humanismo","Visión del Renacimiento que pone al ser humano en el centro y lo considera la realidad más valiosa."],
+["clásicos","Los antiguos griegos y romanos, y sus obras."],
+["superstición","Creencia sin base racional, como pensar que algo trae buena o mala suerte."],
+["criterio de autoridad","Dar algo por verdadero solo porque lo dice alguien importante (un sabio antiguo, un libro, la Iglesia), sin comprobarlo."],
+["desdeñosa","Que muestra desprecio, que no le da valor a algo."],
+["tematiza","Convierte algo en el tema central de su obra; lo trata de forma explícita."],
+["lógica","Parte de la filosofía que estudia las reglas del razonamiento correcto."],
+["aristotélica","De Aristóteles, filósofo griego del siglo IV a. C., gran autoridad en la Edad Media."],
+["ciencia aplicada","Ciencia que busca usos prácticos del conocimiento, no solo entender por entender."],
+["premisas","Ideas o afirmaciones de las que se parte para razonar y llegar a una conclusión."],
+["estado sensible","El mundo que percibimos con los sentidos; la realidad concreta."],
+["inducción","Método que va de casos concretos observados a una idea o ley general."],
+["inductivo","Que usa la inducción: de casos concretos a una idea general."],
+["hipótesis","Explicación provisional que todavía hay que comprobar."],
+["prejuicios","Ideas que damos por buenas sin haberlas comprobado."],
+["ídolos","Para Bacon, prejuicios de la mente que nos llevan al error."],
+["gregario","Propio del grupo o de la especie; lo que compartimos con todos los demás."],
+["individualismo","Tendencia a pensar solo desde uno mismo y sus intereses."],
+["ideología dominante","Las ideas que la mayoría acepta en una época, aunque no estén comprobadas."],
+["paradigma","Modelo o forma de ver el mundo que comparte la gente de una época."],
+["mágico-animista","Visión que ve la naturaleza como un ser vivo con alma, del que salen también prodigios."],
+["animado","Que tiene vida o alma."],
+["prodigios","Hechos extraordinarios o maravillosos que parecen no tener explicación natural."],
+["mecanicista","Visión que entiende el universo como una gran máquina."],
+["mecanicismo","Visión que entiende el universo como una gran máquina."],
+["causas eficientes","Lo que produce directamente un cambio, como el golpe que mueve una bola de billar."],
+["causas finales","El «para qué» de algo, el fin al que tiende; el mecanicismo lo rechaza."],
+["extensión","El espacio que ocupa un cuerpo: su tamaño y su forma."],
+["vigencia","Validez o uso en un momento dado."],
+["paulatinamente","Poco a poco, de forma gradual."],
+["cosmología","Parte de la ciencia o la filosofía que explica cómo es y cómo está ordenado el universo."],
+["éter","Para Aristóteles, la sustancia perfecta e inmutable de la que estaba hecho el cielo."],
+["concéntricas","Que tienen el mismo centro, como las capas de una cebolla."],
+["inmutable","Que no cambia nunca."],
+["inalterable","Que no se altera ni se estropea."],
+["generación y corrupción","Nacer y estropearse o morir; los cambios propios del mundo terrestre."],
+["supralunar","De la Luna hacia arriba: el mundo celeste."],
+["sublunar","De la Luna hacia abajo: el mundo terrestre."],
+["geocentrismo","Teoría que pone la Tierra en el centro del universo."],
+["heliocentrismo","Teoría que pone el Sol en el centro y la Tierra girando a su alrededor."],
+["heliocentrista","Que defiende el heliocentrismo (el Sol en el centro)."],
+["geocentrista","Que defiende el geocentrismo (la Tierra en el centro)."],
+["copernicana","De Copérnico."],
+["órbita","Camino que sigue un astro al girar alrededor de otro."],
+["órbitas","Caminos que siguen los astros al girar alrededor de otro."],
+["elípticas","Con forma de elipse, es decir, de óvalo."],
+["focos","En una elipse, los dos puntos interiores que la definen; el Sol está en uno de ellos."],
+["periodo orbital","Tiempo que tarda un planeta en dar una vuelta completa alrededor del Sol."],
+["cuantificables","Que se pueden medir con números."],
+["inercia","Tendencia de un cuerpo a seguir moviéndose igual (o en reposo) si nada lo cambia."],
+["realismo político","Ver la política como es en realidad, no como debería ser."],
+["súbditos","Las personas gobernadas por un príncipe o rey."],
+["coacción","Fuerza o amenaza para obligar a alguien a hacer algo."],
+["escrúpulos","Dudas o frenos morales que impiden hacer algo que parece malo."],
+["relegada","Apartada o dejada en un segundo plano."],
+["halagar","Decir cosas agradables a alguien para ganárselo."],
+["conmociones","Alteraciones o sacudidas fuertes, aquí políticas: guerras, cambios de poder…"],
+["corrompida","Estropeada, que ha perdido su bondad original."]
+].sort((a,b)=>b[0].length-a[0].length);
+const GRX=new RegExp("(^|[^\\p{L}])("+GLOS.map(g=>g[0]).join("|")+")(?![\\p{L}])","giu");
+function gloss(html,found){return html.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(GRX,(mm,pre,w)=>{const k=GLOS.find(g=>g[0].toLowerCase()===w.toLowerCase());if(!k)return mm;found.add(k[0]);return `${pre}<span class="gw">${w}<sup>*</sup></span>`}))}
 function explain(x){
   const q=x.q,ok=q.o[q.a],r=x.r;
   let h=`<p><b>Respuesta correcta: ${esc(ok)}.</b> ${esc(q.w)}</p>`;
@@ -456,6 +528,8 @@ function explain(x){
     :`<p>Has elegido <b>«${esc(q.o[r])}»</b>, que no es lo que dice tu tema. Es una opción trampa: suele cambiar un dato (un siglo, un nombre, el orden de causa y consecuencia o una palabra clave).</p>`;
   else if(r<0)h+=`<p>La dejaste sin contestar.</p>`;
   const R=refs(q);if(R.length)h+=`<div class="cita"><b>En tu tema pone:</b>${R.map(t=>`<p>«${esc(t)}»</p>`).join("")}</div>`;
+  const F=new Set();h=gloss(h,F);
+  if(F.size)h+=`<div class="glos"><b>* Palabras difíciles</b>${[...F].map(w=>`<p><b>${w}:</b> ${GLOS.find(g=>g[0]===w)[1]}</p>`).join("")}</div>`;
   return h;
 }
 function home(){$("maps").style.display="none";$("quiz").style.display="none";$("res").style.display="none";$("home").style.display="block";drawHist();scrollTo(0,0)}
