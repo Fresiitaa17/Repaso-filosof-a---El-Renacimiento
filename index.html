@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repaso Tema 4 Filosofía</title>
+<meta name="description" content="Web de repaso tipo test del tema 4 de Filosofía: Renacimiento, humanismo, Bacon, paradigmas, revolución científica y Maquiavelo. Cada persona entra con usuario y contraseña, hace los tests deslizando hacia abajo y al corregir ve sus fallos y aciertos por separado con la explicación. Guarda el historial de intentos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ea,#14161f);--card:light-dark(#fff,#1e2130);--ink:light-dark(#1d1b16,#eef0f6);--mut:light-dark(#6b6457,#a3a8b8);--ac:light-dark(#c2410c,#fb923c);--blue:light-dark(#1e3a8a,#93b4ff);--ok:light-dark(#15803d,#4ade80);--okb:light-dark(#e7f6ec,#163322);--ko:light-dark(#b91c1c,#f87171);--kob:light-dark(#fdeaea,#3a1a1d);--ln:light-dark(#e6dcc6,#2e3346)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head><body>
+
+<style>
+header{background:var(--blue);color:light-dark(#fff,#0c1430);padding:28px 0 22px}
+header h1{font-size:clamp(30px,6vw,46px)}
+header p{margin:6px 0 0;opacity:.9}
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.who input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid transparent;min-height:44px;flex:1 1 200px;max-width:320px}
+.who b{font-size:18px}
+</style>
+<header><div class="w">
+<h1>Repaso total · Tema 4</h1>
+<p>La Filosofía en los siglos XV y XVI</p>
+<div class="who" id="who"></div>
+</div></header>
+
+<style>
+#home{padding:24px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px}
+.t{background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:110px}
+.t:hover{border-color:var(--ac)}
+.t h3{font-size:22px}
+.t span{color:var(--mut);font-weight:400;font-size:14px}
+.t.rep{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1430)}.t.rep span{color:inherit;opacity:.9}
+.t.mix{background:var(--ac);border-color:var(--ac);color:#fff}.t.mix span{color:#fff;opacity:.9}
+.hist{margin-top:30px}
+.hist table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.hist td,.hist th{padding:8px;border-bottom:1px solid var(--ln);text-align:left}
+.nota{color:var(--mut);font-size:14px}
+</style>
+<main class="w" id="home">
+<h2 style="font-size:28px">Elige un test</h2>
+<p class="nota">Las preguntas salen todas seguidas: ve bajando y contesta. Al final pulsa «Corregir».</p>
+<div class="grid" id="grid"></div>
+<section class="hist"><h2 style="font-size:24px">Tus intentos anteriores</h2><div id="hist" class="nota">Entra con tu usuario para ver tu historial.</div></section>
+</main>
+
+<style>
+#quiz,#res{display:none;padding:20px 0 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--ln)}
+.q{background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:18px;margin:16px 0}
+.q .n{font-size:13px;font-weight:700;color:var(--ac)}
+.q p{margin:4px 0 12px;font-size:17px;font-weight:700}
+.op{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--ln);border-radius:12px;margin:8px 0;cursor:pointer}
+.op input{margin-top:4px;width:18px;height:18px;flex:none}
+.op:has(input:checked){border-color:var(--blue);background:light-dark(#eef2ff,#1c2547)}
+.vf{display:flex;gap:10px}.vf .op{flex:1;justify-content:center}
+.prog{color:var(--mut);font-size:14px}
+</style>
+<main class="w" id="quiz"></main>
+
+<style>
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0 18px}
+.big{font-family:Fraunces,serif;font-size:56px;font-weight:800;line-height:1}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.r{border-radius:14px;padding:14px 16px;margin:10px 0;border:2px solid}
+.r.ko{background:var(--kob);border-color:var(--ko)}.r.ok{background:var(--okb);border-color:var(--ok)}
+.r p{margin:0 0 6px;font-weight:700}
+.r .a{font-size:15px;margin:2px 0}
+.r .why{font-size:15px;margin-top:8px;padding-top:8px;border-top:1px dashed currentColor}
+</style>
+<main class="w" id="res"></main>
+
+<script>
+{
+const VF=["Verdadero","Falso"];
+// tipo: v = verdadero/falso (a: true/false), m = test (a: índice correcto)
+const T=[
+{t:"Test 1",d:"El Renacimiento y el humanismo",q:[
+["m","¿Dónde y cuándo comenzó el Renacimiento?",["En Italia, en el siglo XV","En Italia, en el siglo XIV","En Francia, en el siglo XIV","En Italia, en el siglo XIII"],1,"Comenzó en Italia en el siglo XIV y se extendió por el resto de Europa."],
+["v","El Renacimiento ocupó el final de la Edad Moderna y el comienzo de la Edad Contemporánea.",0,false,"Ocupó el final de la Edad Media y el comienzo de la Edad Moderna."],
+["v","Según el texto, entre la Edad Media y el Renacimiento existe una ruptura.",0,true,"El texto lo afirma: son dos épocas distintas que sienten el mundo de forma distinta."],
+["m","¿Qué rasgos atribuye el texto a la Edad Media?",["Religiosa, abierta y dominada por la razón","Intensamente religiosa, cerrada sobre sí misma, dominada por la ignorancia y la superstición","Laica, cerrada sobre sí misma y supersticiosa","Religiosa, alegre y amante de la libertad"],1,"Intensamente religiosa, cerrada sobre sí misma y dominada por la ignorancia y la superstición. Alegría y libertad son del Renacimiento."],
+["m","El ser humano del Renacimiento...",["recuperó la libertad y sintió con pasión la alegría de vivir","recuperó la fe y sintió con pasión la libertad","recuperó la alegría de vivir y sintió con pasión la libertad","recuperó la razón y sintió con pasión la religión"],2,"Recuperó la alegría de vivir y sintió con pasión la libertad (cuidado con el orden)."],
+["v","Las transformaciones económicas y sociales que influyeron en el cambio de época tuvieron lugar en los siglos XIII, XIV y XV.",0,false,"Fueron en los siglos XIV, XV y XVI."],
+["m","El humanismo considera al ser humano...",["una realidad más valiosa que antes","la realidad más valiosa","una realidad igual de valiosa que la divina","la única realidad existente"],1,"«La realidad más valiosa»: no hay nada por encima. Eso lleva al cultivo de todo lo humano."],
+["v","El humanismo es una nueva concepción solo del mundo.",0,false,"Es una nueva concepción del mundo Y del ser humano."],
+["v","El Renacimiento fue, en primer lugar, un renacer del ser humano.",0,true,"Lo dice el texto: es su rasgo principal."],
+["m","La vuelta al mundo clásico consistió en...",["imitar fielmente a griegos y romanos","volver a los clásicos para continuar su obra","sustituir la religión por la mitología clásica","copiar el arte clásico"],1,"No fue una imitación: se volvió a los clásicos para reencontrar sus ideales y continuar su obra."],
+["m","¿Cuál NO es uno de los caminos de este renacer?",["El estudio de las lenguas clásicas","El cultivo del arte y la poesía","El retorno a la consideración directa de la naturaleza y la ciencia","El estudio de la teología medieval"],3,"Los caminos son: lenguas clásicas, arte, poesía y consideración directa de la naturaleza y la ciencia."],
+["v","Los grandes personajes del Renacimiento fueron a la vez pensadores, artistas y científicos.",0,true,"Así lo dice el texto, por el cultivo de todo lo humano."]
+]},
+{t:"Test 2",d:"El desarrollo técnico",q:[
+["m","¿Qué secuencia es correcta?",["Burguesía → ciudades → capitalismo","Ciudades → capitalismo → burguesía","Ciudades → burguesía → capitalismo","Capitalismo → ciudades → burguesía"],2,"El desarrollo de las ciudades llevó a la burguesía, que instauró el capitalismo."],
+["v","La nobleza instauró el capitalismo.",0,false,"Lo instauró la burguesía."],
+["v","Los Estados nacionales dieron lugar a las monarquías autoritarias.",0,false,"Al revés: aparecieron las monarquías autoritarias y los consiguientes (como consecuencia) Estados nacionales."],
+["m","El texto dice que la burguesía...",["apareció, pero no llegó a consolidarse","apareció y se consolidó","ya existía y se debilitó","se consolidó en el campo"],1,"El texto habla de «aparición y consolidación» de la burguesía."],
+["m","¿Qué hizo necesario desarrollar los sistemas de navegación?",["La invención de la imprenta","La importancia del comercio marítimo y de los viajes","El uso de la pólvora","Las monarquías autoritarias"],1,"Por la gran importancia del comercio marítimo y de los viajes (que permitieron descubrir el Nuevo Mundo)."],
+["m","¿Qué dos inventos de navegación cita el texto?",["Brújula y astrolabio","Catalejo y sextante","Brújula y catalejo","Imprenta y brújula"],2,"La brújula y el catalejo."],
+["v","La pólvora se empezó a utilizar en el campo de la navegación.",0,false,"Fue en el campo militar, junto con estudios de resistencia de materiales y balística."],
+["v","La construcción de relojes y autómatas fue otra actividad técnica de la época.",0,true,"Lo dice el texto."],
+["m","La imprenta se inventó en el siglo...",["XIV","XV","XVI","XVII"],1,"En el siglo XV."],
+["m","La imprenta supuso una revolución en...",["el comercio marítimo","la difusión de conocimientos","el campo militar","la política"],1,"Una verdadera revolución en la difusión de conocimientos."],
+["v","El desarrollo técnico fue el único desencadenante de la revolución científica.",0,false,"Fue UNO DE los desencadenantes fundamentales."],
+["m","La técnica influyó en la concepción del universo adoptada a partir del siglo...",["XV","XVI","XVII","XVIII"],2,"A partir del siglo XVII."]
+]},
+{t:"Test 3",d:"Observación, criterio de autoridad y Bacon",q:[
+["m","¿Qué se valoró como fuente de conocimiento en el Renacimiento?",["La tradición","La autoridad","La observación","La revelación"],2,"La observación."],
+["m","La razón puede encontrar la verdad por sí sola, sin someterse a la autoridad...",["siempre","cuando se apoya en la experiencia","cuando la Iglesia lo permite","cuando sigue a Aristóteles"],1,"Solo cuando se apoya en la experiencia."],
+["v","Los pensadores renacentistas respetaron el criterio de autoridad.",0,false,"Tuvieron una actitud desdeñosa (de desprecio) ante él."],
+["v","Como la autoridad seguía siendo la Iglesia, se enfrentaron a ella en numerosas ocasiones.",0,true,"Lo dice el texto."],
+["m","¿Qué combate Bacon especialmente?",["La ética platónica","La lógica aristotélica","La física de Galileo","La teología medieval"],1,"La filosofía aristotélica, especialmente su lógica."],
+["m","Según Bacon, la lógica aristotélica había imposibilitado el progreso de...",["la ciencia teórica","la ciencia aplicada","la religión","la política"],1,"De la ciencia aplicada."],
+["m","La obra fundamental de Bacon es...",["Organon","De revolutionibus","Novum organum","Astronomia nova"],2,"Novum organum («nuevo instrumento»). El Organon es de Aristóteles."],
+["v","El método de Bacon parte de premisas generales y desciende a la experiencia.",0,false,"Al revés: parte de la experiencia, asciende gradualmente a premisas generales y vuelve al estado sensible."],
+["m","Orden de la inducción:",["Hipótesis, comparar, interpretar, experimentar","Comparar, interpretar, primera hipótesis, experimentar","Comparar, experimentar, interpretar, hipótesis","Interpretar, comparar, hipótesis, experimentar"],1,"Se comparan los casos, se interpretan, se construye una primera hipótesis y se experimenta."],
+["m","El objetivo de la lógica de Bacon es...",["contemplar la naturaleza","establecer y extender el dominio de la humanidad sobre el universo","demostrar la existencia de Dios","criticar a la Iglesia"],1,"Conocer la naturaleza para dominarla."],
+["v","Los ídolos deben eliminarse después de aplicar el método inductivo.",0,false,"Se eliminan ANTES de iniciar el método inductivo."],
+["m","Los ídolos de la caverna (idola specus) nacen de...",["el egoísmo gregario","el egoísmo personal, el individualismo","la vida social y el lenguaje","la ideología dominante"],1,"Del egoísmo personal (cada uno en su cueva)."],
+["m","Los ídolos del foro (idola fori) proceden de...",["la ideología dominante","el egoísmo gregario","la vida social y el uso del lenguaje","el individualismo"],2,"De la vida social y del uso del lenguaje."],
+["m","¿Qué ídolos surgen de aceptar la ideología dominante?",["Tribu","Caverna","Foro","Teatro"],3,"Los ídolos del teatro (idola theatri)."],
+["v","Bacon distingue tres tipos de ídolos.",0,false,"Son cuatro: tribu, caverna, foro y teatro."]
+]},
+{t:"Test 4",d:"Los cambios de paradigma",q:[
+["m","La cultura y la ciencia medievales perdieron vigencia...",["de golpe","paulatinamente","nunca","solo en Italia"],1,"Paulatinamente, es decir, poco a poco."],
+["v","El paradigma mágico-animista dio origen a la ciencia moderna.",0,false,"Resultó ineficaz. El que dio origen a la ciencia moderna fue el mecanicista."],
+["m","Para el paradigma mágico-animista, la naturaleza es...",["una máquina","un gran ser animado","pura extensión","un conjunto de átomos"],1,"Un gran ser animado."],
+["v","En el paradigma mágico-animista, de la naturaleza proceden tanto los hechos de la experiencia y las ciencias como los prodigios.",0,true,"El texto dice «tanto… como…»: las dos cosas."],
+["m","¿Qué sentó las bases para la creación del paradigma mecanicista?",["La obra de Descartes","Los descubrimientos de la ingeniería","La ciencia moderna","La astronomía de Ptolomeo"],1,"Los descubrimientos e invenciones de la ingeniería."],
+["m","¿Quién sentó las bases DEL paradigma mecanicista?",["Descartes","Kepler","Galileo","Leonardo"],2,"Galileo, el más destacado («sobre todo»)."],
+["m","El paradigma mecanicista encontró su formulación más completa en...",["Galileo","Bacon","Copérnico","Descartes"],3,"En Descartes."],
+["v","Francis Bacon aparece entre los autores destacados del paradigma mecanicista.",0,false,"El texto nombra a Leonardo, Copérnico, Kepler, Galileo y Descartes."],
+["v","Para el mecanicismo, existen fines que dirigen internamente los movimientos de los cuerpos.",0,false,"No existen fuerzas ocultas ni fines internos."],
+["m","Para el mecanicismo, los cambios se explican por causas... y todo se reduce a...",["finales / materia y forma","eficientes / extensión y movimiento","eficientes / fuerza y movimiento","ocultas / extensión y movimiento"],1,"Causas eficientes; extensión y movimiento."],
+["v","Sobre el paradigma mecanicista se levantó el edificio de la ciencia moderna.",0,true,"El edificio es la ciencia moderna; el paradigma es su base."]
+]},
+{t:"Test 5",d:"La revolución científica",q:[
+["m","La revolución científica va desde...",["el siglo XV completo hasta el XVII","la 2ª mitad del s. XV hasta finales del s. XVII","el s. XVI hasta el XVIII","la 2ª mitad del s. XIV hasta el s. XVI"],1,"Desde la segunda mitad del siglo XV hasta finales del siglo XVII."],
+["m","La astronomía medieval se basaba sobre todo en...",["Aristóteles y Platón","Aristóteles y Ptolomeo","Ptolomeo y Aristarco","Copérnico y Aristóteles"],1,"En Aristóteles y Ptolomeo."],
+["v","En la cosmología aristotélica las estrellas estaban fijas en la superficie externa de la gran esfera.",0,false,"En la superficie interna."],
+["m","¿Cuál NO es una característica del éter?",["Puro","Inalterable","Sometido a generación y corrupción","No generado"],2,"La generación y corrupción afectan a los cuatro elementos terrestres, no al éter."],
+["m","El éter se movía con un movimiento...",["elíptico y variable","circular y uniforme","rectilíneo","circular y acelerado"],1,"Circular, uniforme y eterno. Las elipses son de Kepler."],
+["v","El mundo supralunar es el terrestre.",0,false,"Supralunar = celeste; sublunar = terrestre."],
+["v","El geocentrismo era mantenido por todos los científicos de la época.",0,true,"Lo dice el texto."],
+["m","Copérnico se tomó en serio la idea de...",["Ptolomeo","Aristarco de Samos","Aristóteles","Kepler"],1,"De Aristarco de Samos: la Tierra gira alrededor del Sol."],
+["m","Copérnico (siglo XVI) desarrolló el heliocentrismo en...",["Astronomia nova","Novum organum","De revolutionibus orbium coelestium","El príncipe"],2,"De revolutionibus orbium coelestium."],
+["m","Kepler publicó sus leyes en el siglo XVII en...",["De revolutionibus","Astronomia nova","Novum organum","Organon"],1,"Astronomia nova."],
+["m","Primera ley de Kepler:",["Órbitas circulares con el Sol en el centro","Órbitas elípticas con el Sol en uno de los focos","Áreas iguales en tiempos iguales","Cuadrado del periodo proporcional al cubo de la distancia"],1,"Órbitas elípticas, con el Sol en uno de los focos."],
+["v","Según la tercera ley, el cubo del periodo es proporcional al cuadrado de la distancia media.",0,false,"Al revés: el cuadrado del periodo es proporcional al cubo de la distancia media."],
+["m","¿Cuál fue sobre todo la objeción al heliocentrismo?",["La del sentido común","La religiosa","La científica","La política"],2,"«Sobre todo» las dificultades científicas: ¿por qué algunas estrellas se ven siempre en la misma posición?"],
+["v","Las Sagradas Escrituras, tomadas literalmente, contradicen la teoría kepleriana.",0,false,"El texto dice la teoría copernicana."],
+["m","¿Cuántos cuerpos vio Galileo girar alrededor de Júpiter?",["Dos","Tres","Cuatro","Seis"],2,"Cuatro: no todos los planetas giran en torno a la Tierra."],
+["v","Los «mares y océanos» de la Luna confirmaron la división aristotélica del cosmos.",0,false,"La contradijeron: cielo y Tierra no son de sustancias distintas."],
+["v","Para Galileo el movimiento es un estado igual que el reposo.",0,true,"Sí, con magnitudes físicas cuantificables."],
+["m","El principio de inercia dice que un cuerpo en movimiento...",["acaba parándose solo","sigue de modo uniforme hasta el infinito si nada le modifica","acelera continuamente","sigue un movimiento circular"],1,"Continúa de modo uniforme hasta el infinito si nada le modifica."],
+["m","Galileo demostró el heliocentrismo por los caminos...",["teológico y físico","astronómico y físico","matemático y político","astronómico y religioso"],1,"El astronómico y el físico."]
+]},
+{t:"Test 6",d:"El realismo político: Maquiavelo",q:[
+["m","Maquiavelo nació en...",["Roma, 1469","Florencia, 1496","Florencia, 1469","Venecia, 1469"],2,"En Florencia en 1469."],
+["m","Maquiavelo añoraba el antiguo esplendor...",["griego","romano","medieval","egipcio"],1,"El romano, y soñaba con una comunidad política italiana que lo recuperara."],
+["v","Maquiavelo parte de cómo debería ser una sociedad ideal.",0,false,"Parte del análisis de la situación actual: se atiene a las circunstancias históricas (realismo político)."],
+["v","El príncipe debe presuponer que los gobernados se comportarán siempre con maldad.",0,true,"Y que le engañarán en la primera ocasión que puedan."],
+["m","Sobre el bien y el mal, el príncipe...",["debe apartarse del bien","no debe apartarse del bien, pero debe emplear el mal si es necesario","debe emplear siempre el mal","debe actuar siempre según la moral"],1,"No debe apartarse del bien, pero para conseguirlo debe emplear el mal si es necesario."],
+["v","La actividad política debe atenerse a normas exteriores que la justifiquen.",0,false,"No las necesita: ella sola fija sus propios límites."],
+["m","¿Qué justifica la actividad política?",["La salvación del alma","Conseguir una convivencia ordenada y libre","La riqueza del príncipe","La obediencia a la Iglesia"],1,"La exigencia de conseguir una convivencia ordenada y libre."],
+["m","La meta de la actividad política es...",["el bien moral","el éxito","la verdad","la paz eterna"],1,"El éxito, con medios que pueden no ser buenos fuera de su eficacia."],
+["v","Para Maquiavelo, los seres humanos cambian según la época.",0,false,"Son siempre los mismos, con las mismas pasiones y motivos."],
+["m","Los que prefieren el orden y la seguridad son...",["los príncipes","los súbditos","los nobles","los burgueses"],1,"Los súbditos. Los que aspiran a mandar son los príncipes."],
+["m","¿Cómo se mantiene el orden en la sociedad?",["Con la educación","Con el diálogo","Solo con la fuerza y la coacción","Con la religión"],2,"Solo con la fuerza y la coacción, por su visión pesimista."],
+["v","El príncipe debe tener escrúpulos morales.",0,false,"No debe sentir escrúpulos morales; debe ser hábil y astuto."],
+["m","El príncipe halaga al pueblo para...",["que le quiera","manejarlo mejor","hacerlo feliz","evitar la violencia"],1,"Para poder manejarlo mejor."],
+["v","Maquiavelo elimina la moral por completo.",0,false,"La deja relegada al ámbito privado."]
+]}
+];
+const MIXEXTRA=[
+["m","¿Qué autor del tema NO aparece entre los que elaboraron el paradigma mecanicista?",["Kepler","Copérnico","Francis Bacon","Leonardo"],2,"Bacon sale en el apartado de la observación y la autoridad, no en el mecanicismo."],
+["v","Galileo sentó las bases del paradigma mecanicista y demostró la verdad del heliocentrismo.",0,true,"Las dos cosas son ciertas según el texto."],
+["m","Cronología correcta:",["Renacimiento s. XIV · imprenta s. XV · nueva concepción del universo s. XVII","Renacimiento s. XV · imprenta s. XV · nueva concepción s. XVI","Renacimiento s. XIV · imprenta s. XVI · nueva concepción s. XVII","Renacimiento s. XIV · imprenta s. XV · nueva concepción s. XVI"],0,"Siglo XIV, siglo XV y a partir del siglo XVII."],
+["m","¿Qué tienen en común Bacon y Galileo?",["Defienden el criterio de autoridad","Critican a Aristóteles: Bacon su lógica, Galileo su física y su cosmos","Los dos escribieron el Novum organum","Los dos defienden el geocentrismo"],1,"Bacon combate la lógica aristotélica; Galileo supera la física aristotélica y contradice su cosmos."]
+];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const REP=[0,1,2].map(k=>T.flatMap(t=>t.q.filter((_,i)=>i%3===k)).concat(MIXEXTRA.filter((_,i)=>i%3===k)));
+function mixQs(){let out=[];T.forEach(t=>out.push(...shuffle(t.q).slice(0,4)));return shuffle(out.concat(MIXEXTRA))}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let name="",cur=null,qs=[],db=null;
+
+// ====== CONFIGURACIÓN: pega aquí tus datos de Supabase ======
+const SUPABASE_URL="https://pmitqlhuknipnrewjgje.supabase.co";
+const SUPABASE_KEY="sb_publishable_rHJpDYE4e5Jor1rAu-UZfQ_3fDo4dco";
+// ============================================================
+let sb=null;
+try{if(!SUPABASE_URL.startsWith("PEGA"))sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}})}catch(e){}
+const mail=u=>u+"@repaso-tema4.app";
+function drawWho(msg){
+  if(name){$("who").innerHTML=`<span>Sesión: <b>${esc(name)}</b></span><button id="out">Cerrar sesión</button>`;$("out").onclick=async()=>{try{await sb.auth.signOut()}catch(e){}name="";drawWho();drawHist()};return}
+  $("who").innerHTML=`<input id="nm" placeholder="Usuario" maxlength="24" autocomplete="username" aria-label="Usuario"><input id="pw" type="password" placeholder="Contraseña" maxlength="60" autocomplete="current-password" aria-label="Contraseña"><button class="pri" id="ok">Entrar</button><button id="reg">Registrarse</button><div id="msg" style="flex-basis:100%;font-size:14px">${esc(msg||(sb?"Regístrate la primera vez; después entra con tu usuario y contraseña desde cualquier dispositivo.":"Falta configurar Supabase en el archivo."))}</div>`;
+  const say=t=>$("msg").textContent=t;
+  const read=()=>{const u=$("nm").value.trim().toLowerCase(),p=$("pw").value;if(!sb){say("Falta configurar Supabase en el archivo.");return null}if(!/^[a-z0-9_.-]{3,24}$/.test(u)){say("Usuario de 3 a 24 caracteres: letras, números, punto, guion o _.");return null}if(p.length<6){say("La contraseña debe tener al menos 6 caracteres.");return null}return[u,p]};
+  $("ok").onclick=async()=>{const r=read();if(!r)return;say("Entrando…");const{error}=await sb.auth.signInWithPassword({email:mail(r[0]),password:r[1]});if(error){say("Usuario o contraseña incorrectos.");return}name=r[0];drawWho();drawHist()};
+  $("reg").onclick=async()=>{const r=read();if(!r)return;say("Creando cuenta…");const{data,error}=await sb.auth.signUp({email:mail(r[0]),password:r[1],options:{data:{usuario:r[0]}}});
+    if(error){say(/registered|exists/i.test(error.message)?"Ese usuario ya existe. Elige otro o pulsa «Entrar».":"No se pudo registrar: "+error.message);return}
+    if(data.user&&data.user.identities&&data.user.identities.length===0){say("Ese usuario ya existe. Elige otro o pulsa «Entrar».");return}
+    if(!data.session){say("Cuenta creada, pero falta desactivar «Confirm email» en Supabase.");return}
+    name=r[0];drawWho();drawHist()};
+  $("pw").onkeydown=e=>{if(e.key==="Enter")$("ok").click()};
+}
+function drawGrid(){
+  $("grid").innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}"><h3>${t.t}</h3><b style="font-size:15px">${t.d}</b><span>${t.q.length} preguntas</span></button>`).join("")
+   +REP.map((r,k)=>`<button class="t rep" data-i="r${k}"><h3>Repaso completo ${k+1}</h3><span>${r.length} preguntas de todo el tema, distintas de los otros repasos</span></button>`).join("")
+   +`<button class="t mix" data-i="mix"><h3>Mix final</h3><span>Preguntas salteadas de todo el tema</span></button>`;
+  $("grid").querySelectorAll(".t").forEach(b=>b.onclick=()=>start(b.dataset.i));
+}
+function start(i){
+  if(!name){$("nm")&&$("nm").focus();$("hist").textContent="Primero entra con tu usuario y contraseña arriba.";return}
+  const rp=/^r\d$/.test(i)?+i[1]:-1;
+  cur=i==="mix"?{t:"Mix final",i}:rp>=0?{t:"Repaso completo "+(rp+1),i}:Object.assign({i},T[i]);
+  qs=(i==="mix"?mixQs():rp>=0?shuffle(REP[rp]):shuffle(T[i].q)).map(q=>q[0]==="v"?{v:1,p:q[1],o:VF,a:q[3]?0:1,w:q[4]}:{p:q[1],o:q[2],a:q[3],w:q[4]});
+  $("home").style.display="none";$("res").style.display="none";const z=$("quiz");z.style.display="block";
+  z.innerHTML=`<div class="top"><h2 style="font-size:24px">${cur.t}</h2><span class="prog" id="prog">0 / ${qs.length} respondidas</span></div>`
+   +qs.map((q,k)=>`<div class="q"><div class="n">${k+1}. ${q.v?"Verdadero o falso":"Elige la correcta"}</div><p>${esc(q.p)}</p><div class="${q.v?"vf":""}">`
+     +q.o.map((o,j)=>`<label class="op"><input type="radio" name="q${k}" value="${j}"><span>${esc(o)}</span></label>`).join("")+`</div></div>`).join("")
+   +`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pri" id="fin">Corregir</button><button id="back">Volver sin guardar</button></div>`;
+  z.querySelectorAll("input").forEach(r=>r.onchange=()=>{$("prog").textContent=z.querySelectorAll("input:checked").length+" / "+qs.length+" respondidas"});
+  $("fin").onclick=finish;$("back").onclick=home;scrollTo(0,0);
+}
+function finish(){
+  const z=$("quiz");let ok=[],ko=[];
+  qs.forEach((q,k)=>{const c=z.querySelector(`input[name=q${k}]:checked`);const r=c?+c.value:-1;(r===q.a?ok:ko).push({q,r,k})});
+  const rec={name,test:cur.t,ok:ok.length,total:qs.length,date:new Date().toLocaleString("es-ES")};
+  save(rec);
+  z.style.display="none";const R=$("res");R.style.display="block";
+  const card=(x,good)=>`<div class="r ${good?"ok":"ko"}"><p>${x.k+1}. ${esc(x.q.p)}</p>`
+    +(good?`<div class="a">✓ ${esc(x.q.o[x.q.a])}</div>`
+      :`<div class="a">Tu respuesta: <b>${x.r<0?"(sin contestar)":esc(x.q.o[x.r])}</b></div><div class="a">Correcta: <b>${esc(x.q.o[x.q.a])}</b></div>`)
+    +`<div class="why">${esc(x.q.w)}</div></div>`;
+  R.innerHTML=`<div class="score"><div class="big">${ok.length}/${qs.length}</div><div><h2 style="font-size:24px">${cur.t}</h2><div class="nota">${esc(name)} · nota ${(ok.length*10/qs.length).toFixed(1)}</div></div></div>
+   <div class="tabs"><button aria-pressed="true" id="tk">Fallos (${ko.length})</button><button aria-pressed="false" id="tg">Aciertos (${ok.length})</button></div>
+   <div id="lk">${ko.map(x=>card(x,false)).join("")||'<p class="nota">¡Ningún fallo!</p>'}</div>
+   <div id="lg" style="display:none">${ok.map(x=>card(x,true)).join("")||'<p class="nota">Ningún acierto todavía.</p>'}</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="pri" id="again">Repetir desde cero</button><button id="home2">Volver al inicio</button></div>`;
+  const tab=k=>{$("lk").style.display=k?"none":"";$("lg").style.display=k?"":"none";$("tk").setAttribute("aria-pressed",!k);$("tg").setAttribute("aria-pressed",!!k)};
+  $("tk").onclick=()=>tab(0);$("tg").onclick=()=>tab(1);
+  $("again").onclick=()=>start(cur.i);$("home2").onclick=home;scrollTo(0,0);
+}
+function home(){$("quiz").style.display="none";$("res").style.display="none";$("home").style.display="block";drawHist();scrollTo(0,0)}
+async function save(rec){
+  if(!sb)return;
+  const{error}=await sb.from("resultados").insert({usuario:name,test:rec.test,aciertos:rec.ok,total:rec.total});
+  if(error)console.log(error.message);
+}
+async function drawHist(){
+  const H=$("hist");if(!name){H.textContent="Entra con tu usuario para ver tu historial.";return}
+  H.textContent="Cargando…";
+  const{data,error}=await sb.from("resultados").select("test,aciertos,total,creado").order("creado",{ascending:false});
+  if(error){H.textContent="No se pudo cargar el historial.";return}
+  if(!data.length){H.textContent="Todavía no tienes intentos guardados.";return}
+  H.innerHTML=`<table><thead><tr><th>Test</th><th>Aciertos</th><th>Nota</th><th>Fecha</th></tr></thead><tbody>${data.map(r=>`<tr><td>${esc(r.test)}</td><td>${+r.aciertos}/${+r.total}</td><td>${(r.aciertos*10/r.total).toFixed(1)}</td><td>${esc(new Date(r.creado).toLocaleString("es-ES"))}</td></tr>`).join("")}</tbody></table>`;
+}
+drawWho();drawGrid();drawHist();
+}
+</script>
+</body></html>
