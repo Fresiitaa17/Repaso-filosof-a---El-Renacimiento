@@ -28,7 +28,7 @@ header p{margin:6px 0 0;opacity:.9}
 </style>
 <header><div class="w">
 <h1>Repaso total · Tema 4</h1>
-<p>La Filosofía en los siglos XV y XVI</p>
+<p>La Filosofía en los siglos XV y XVI <small style="opacity:.6">· v7</small></p>
 <div class="who" id="who"></div>
 </div></header>
 
@@ -539,7 +539,7 @@ function start(i){
   let pool;
   if(i==="mix"){cur={t:"Mix final",i};pool=mixQs()}
   else if(i==="vf"){cur={t:"Mix verdadero o falso",i};pool=shuffle(VFNEW)}
-  else if(i==="err"){pool=ALLQ.filter(q=>fallos.has(q[1]));if(!pool.length){$("hist").textContent="No tienes fallos pendientes. ¡Bien!";$("hist").scrollIntoView();return}cur={t:"Test de mis fallos",i};pool=shuffle(pool)}
+  else if(i==="err"){pool=ALLQ.filter(q=>fallos.has(q[1]));if(!pool.length){if(fallos.size||sb){fallos.clear();try{sb&&sb.from("fallos").delete().neq("pregunta","").then(()=>{})}catch(e){}}const n=$("nerr");if(n)n.textContent="Solo las preguntas que has fallado y aún no has acertado";$("hist").textContent="No tienes fallos pendientes. ¡Bien!";$("hist").scrollIntoView();return}cur={t:"Test de mis fallos",i};pool=shuffle(pool)}
   else if(rp>=0){cur={t:"Repaso completo "+(rp+1),i};pool=shuffle(REP[rp])}
   else{const t=T[+sv[1]],k=+sv[2];cur={t:t.t+" · versión "+(k+1),save:k?null:t.t,i};pool=shuffle(t.v[k])}
   qs=pool.map(q=>q[0]==="v"?{v:1,p:q[1],o:VF,a:q[3]?0:1,w:q[4]}:{p:q[1],o:q[2],a:q[3],w:q[4]});
